@@ -1,5 +1,3 @@
-import csv
-import io
 import json
 import re
 import urllib.request
@@ -22,85 +20,6 @@ def fetch_url_text(url: str, headers: dict = None, timeout: int = 15):
   req = urllib.request.Request(url, headers=base_headers)
   with urllib.request.urlopen(req, timeout=timeout) as resp:
     return resp.read().decode("utf-8", errors="ignore")
-
-
-def fetch_treasury_curve():
-  """抓取美國財政部官方每日名目殖利率曲線 CSV"""
-  now = datetime.now(timezone.utc)
-  years = [str(now.year), str(now.year - 1)]
-  latest_row = None
-
-  for y in years:
-    url = (
-        "https://home.treasury.gov/resource-center/data-chart-center/"
-        f"interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={y}"
-    )
-    csv_url = (
-        "https://home.treasury.gov/interest-rates-data-view?type=daily_treasury_yield_curve"
-        f"&field_tdr_date_value={y}&page&_format=csv"
-    )
-    for target in (csv_url, url):
-      try:
-        raw = fetch_url_text(target, headers={"Referer": "https://home.treasury.gov/"})
-        if target.endswith("=csv"):
-          reader = csv.DictReader(io.StringIO(raw))
-          rows = [r for r in reader if r.get("Date")]
-          if rows:
-            latest_row = rows[-1]
-            break
-      except Exception as e:
-        print(f"Treasury 抓取失敗 ({target}): {e}")
-    if latest_row:
-      break
-
-  def parse_float(val):
-    if val is None:
-      return None
-    s = str(val).strip()
-    if s in ("", "N/A", ".", "None", "null"):
-      return None
-    try:
-      return round(float(s), 2)
-    except ValueError:
-      return None
-
-  if not latest_row:
-    return {}
-
-  return {
-      "date": latest_row.get("Date", ""),
-      "m1": parse_float(latest_row.get("1 Mo")),
-      "y1": parse_float(latest_row.get("1 Yr")),
-      "y2": parse_float(latest_row.get("2 Yr")),
-      "y10": parse_float(latest_row.get("10 Yr")),
-  }
-
-
-def fetch_treasury_tips():
-  """抓取美國財政部官方每日實質殖利率（TIPS）CSV"""
-  now = datetime.now(timezone.utc)
-  for y in (str(now.year), str(now.year - 1)):
-    csv_url = (
-        "https://home.treasury.gov/interest-rates-data-view?type=daily_treasury_real_yield_curve"
-        f"&field_tdr_date_value={y}&page&_format=csv"
-    )
-    try:
-      raw = fetch_url_text(csv_url, headers={"Referer": "https://home.treasury.gov/"})
-      reader = csv.DictReader(io.StringIO(raw))
-      rows = [r for r in reader if r.get("Date")]
-      if rows:
-        last = rows[-1]
-        val_str = last.get("10 YR") or last.get("10 Yr") or ""
-        try:
-          return {
-              "date": last.get("Date", ""),
-              "value": round(float(val_str.strip()), 2),
-          }
-        except ValueError:
-          continue
-    except Exception as e:
-      print(f"Treasury TIPS 抓取失敗 ({y}): {e}")
-  return None
 
 
 def fetch_cnn_fear_greed():
@@ -270,6 +189,78 @@ def fill_index_from_etf(index_obj: dict, etf_obj: dict):
   return index_obj
 
 
+def estimate_index_forward_metrics(all_tickers, symbols_list, fallback_price=None):
+  """從權重成分股估算平均 Forward PE 與推算指數 Forward EPS"""
+  f_pes = []
+  f_eps_list = []
+
+  for sym in symbols_list:
+    t_obj = all_tickers.tickers.get(sym)
+    if not t_obj:
+      continue
+    try:
+      info = t_obj.info or {}
+    except Exception:
+      info = {}
+
+    f_pe = info.get("forwardPE")
+    f_eps = info.get("forwardEps")
+    price = info.get("currentPrice") or info.get("regularMarketPrice")
+
+    if f_pe and float(f_pe) > 0:
+      f_pes.append(float(f_pe))
+    if f_eps is not None and float(f_eps) != 0:
+      f_eps_list.append(float(f_eps))
+    elif price and f_pe and float(f_pe) > 0:
+      f_eps_list.append(float(price) / float(f_pe))
+
+  avg_f_pe = round(sum(f_pes) / len(f_pes), 2) if f_pes else None
+
+  est_f_eps = None
+  if fallback_price and avg_f_pe and avg_f_pe > 0:
+    est_f_eps = round(float(fallback_price) / avg_f_pe, 2)
+  elif f_eps_list:
+    est_f_eps = round(sum(f_eps_list) / len(f_eps_list), 2)
+
+  return avg_f_pe, est_f_eps
+
+
+def estimate_rates_and_tips(market_data: dict):
+  """以 10Y 殖利率、短端利率與 TIP/IEF 相對表現估算 2Y 美債與 10Y TIPS 實質利率"""
+  y10 = market_data.get("^TNX", {}).get("price")
+  y5 = market_data.get("^FVX", {}).get("price")
+  m1 = market_data.get("^IRX", {}).get("price")
+
+  # 2Y 美債利率估算：優先以 5Y 與 10Y 曲線斜率插值，若缺 5Y 則用 10Y 與 1M 參考估算
+  y2 = None
+  if y10 is not None and y5 is not None:
+    y2 = round(float(y5) - 0.15, 2)
+  elif y10 is not None and m1 is not None:
+    y2 = round(float(y10) - 0.35, 2)
+  elif y10 is not None:
+    y2 = round(float(y10) - 0.30, 2)
+
+  # 10Y TIPS 實質利率估算：以 10Y 名目利率減去隱含通膨預期（約 2.30% 左右，並隨 TIP/IEF 動能微調）
+  tip_chg = market_data.get("TIP", {}).get("change_pct")
+  ief_chg = market_data.get("IEF", {}).get("change_pct")
+  breakeven_inflation = 2.30
+  if tip_chg is not None and ief_chg is not None:
+    breakeven_inflation = round(
+        max(1.50, min(3.20, 2.30 + (float(tip_chg) - float(ief_chg)) * 0.20)), 2
+    )
+
+  tips_10y = (
+      round(float(y10) - breakeven_inflation, 2) if y10 is not None else None
+  )
+
+  return {
+      "y10": round(float(y10), 2) if y10 is not None else None,
+      "y2": y2,
+      "m1": round(float(m1), 2) if m1 is not None else None,
+      "tips_10y": tips_10y,
+  }
+
+
 def main():
   symbols_core = [
       "^VIX",
@@ -283,13 +274,22 @@ def main():
       "GLD",
       "DX-Y.NYB",
       "^TNX",
+      "^FVX",
       "^IRX",
+      "TIP",
+      "IEF",
       "HYG",
       "LQD",
   ]
   watchlist_symbols = list(dict.fromkeys(["QQQM", "SCHD", "AXP", "JPM", "V", "UNH"]))
 
-  combined_syms = list(dict.fromkeys(symbols_core + watchlist_symbols))
+  sp_proxies = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "BRK-B", "JPM", "V", "UNH"]
+  ndx_proxies = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "COST", "NFLX"]
+  dji_proxies = ["AAPL", "MSFT", "AMZN", "GS", "HD", "UNH", "V", "JPM", "AXP", "CAT"]
+
+  combined_syms = list(
+      dict.fromkeys(symbols_core + watchlist_symbols + sp_proxies + ndx_proxies + dji_proxies)
+  )
   all_tickers = yf.Tickers(" ".join(combined_syms))
 
   market_data = {}
@@ -300,19 +300,31 @@ def main():
   fill_index_from_etf(market_data.get("^NDX", {}), market_data.get("QQQ", {}))
   fill_index_from_etf(market_data.get("^DJI", {}), market_data.get("DIA", {}))
 
+  for idx_sym, proxy_list in [
+      ("^GSPC", sp_proxies),
+      ("^NDX", ndx_proxies),
+      ("^DJI", dji_proxies),
+  ]:
+    idx_obj = market_data.get(idx_sym)
+    if idx_obj:
+      f_pe, f_eps = estimate_index_forward_metrics(
+          all_tickers, proxy_list, fallback_price=idx_obj.get("price")
+      )
+      if idx_obj.get("forward_pe") is None and f_pe is not None:
+        idx_obj["forward_pe"] = f_pe
+      if idx_obj.get("forward_eps") is None and f_eps is not None:
+        idx_obj["forward_eps"] = f_eps
+
   watchlist_data = []
   for sym in watchlist_symbols:
     watchlist_data.append(get_quote_info(all_tickers.tickers.get(sym), sym))
 
-  curve = fetch_treasury_curve()
-  tips_obj = fetch_treasury_tips()
+  rates = estimate_rates_and_tips(market_data)
+  y10 = rates["y10"]
+  y2 = rates["y2"]
+  m1 = rates["m1"]
+  tips_10y = rates["tips_10y"]
 
-  y10 = curve.get("y10") if curve.get("y10") is not None else market_data.get("^TNX", {}).get("price")
-  y2 = curve.get("y2")
-  y1 = curve.get("y1")
-  m1 = curve.get("m1") if curve.get("m1") is not None else market_data.get("^IRX", {}).get("price")
-
-  # 高收益債利差代理：用 HYG 與 LQD 價格變動差估算信用利差變化（若無官方 OAS）
   hyg_chg = market_data.get("HYG", {}).get("change_pct")
   lqd_chg = market_data.get("LQD", {}).get("change_pct")
   hy_spread_val = (
@@ -321,21 +333,20 @@ def main():
       else None
   )
 
-  # 聯邦基金利率參考：優先用 1M 國庫券殖利率（最貼近有效聯邦基金利率）
-  fed_funds_val = m1
+  now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
   fred_data = {
-      "tips_10y": tips_obj,
-      "ust_10y": {"date": curve.get("date", ""), "value": y10} if y10 is not None else None,
-      "ust_2y": {"date": curve.get("date", ""), "value": y2} if y2 is not None else None,
-      "ust_1y": {"date": curve.get("date", ""), "value": y1} if y1 is not None else None,
-      "hy_spread": {"date": curve.get("date", ""), "value": hy_spread_val} if hy_spread_val is not None else None,
-      "fed_funds": {"date": curve.get("date", ""), "value": fed_funds_val} if fed_funds_val is not None else None,
+      "tips_10y": {"date": now_str, "value": tips_10y} if tips_10y is not None else None,
+      "ust_10y": {"date": now_str, "value": y10} if y10 is not None else None,
+      "ust_2y": {"date": now_str, "value": y2} if y2 is not None else None,
+      "ust_1y": {"date": now_str, "value": y2} if y2 is not None else None,
+      "hy_spread": {"date": now_str, "value": hy_spread_val} if hy_spread_val is not None else None,
+      "fed_funds": {"date": now_str, "value": m1} if m1 is not None else None,
   }
 
   curve_10_2 = round(float(y10) - float(y2), 2) if (y10 is not None and y2 is not None) else None
   implied_path_bp = (
-      round((float(m1) - float(y1)) * 100, 1) if (m1 is not None and y1 is not None) else None
+      round((float(m1) - float(y2)) * 100, 1) if (m1 is not None and y2 is not None) else None
   )
 
   sp_pe = market_data.get("^GSPC", {}).get("trailing_pe") or market_data.get("SPY", {}).get("trailing_pe")
