@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-16 09:51:07 UTC",
+  "updated_at_utc": "2026-12-16 10:07:20 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 24.19,
-      "change_pct": -1.71,
+      "price": 24.24,
+      "change_pct": -1.5,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.92,
-      "above_ma200_pct": 27.84
+      "above_ma200_pct": 28.1
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -19,9 +19,9 @@
       "price": 6984.58,
       "change_pct": -1.15,
       "trailing_pe": 20.89,
-      "forward_pe": null,
+      "forward_pe": 18.85,
       "trailing_eps": 33.39,
-      "forward_eps": null,
+      "forward_eps": 370.53,
       "ma200": 7374.58,
       "above_ma200_pct": -5.29
     },
@@ -43,9 +43,9 @@
       "price": 25951.63,
       "change_pct": -1.37,
       "trailing_pe": 23.53,
-      "forward_pe": null,
+      "forward_pe": 35.06,
       "trailing_eps": 26.85,
-      "forward_eps": null,
+      "forward_eps": 740.21,
       "ma200": 28202.93,
       "above_ma200_pct": -7.98
     },
@@ -67,9 +67,9 @@
       "price": 48499.55,
       "change_pct": -1.01,
       "trailing_pe": 18.51,
-      "forward_pe": null,
+      "forward_pe": 18.38,
       "trailing_eps": 26.22,
-      "forward_eps": null,
+      "forward_eps": 2638.71,
       "ma200": 50828.28,
       "above_ma200_pct": -4.58
     },
@@ -113,7 +113,7 @@
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
       "price": 106.2,
-      "change_pct": 0.27,
+      "change_pct": 0.26,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
@@ -133,6 +133,18 @@
       "ma200": 4.67,
       "above_ma200_pct": 4.08
     },
+    "^FVX": {
+      "symbol": "^FVX",
+      "name": "Treasury Yield 5 Years",
+      "price": 4.7,
+      "change_pct": -0.61,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
+      "ma200": 4.4,
+      "above_ma200_pct": 7.02
+    },
     "^IRX": {
       "symbol": "^IRX",
       "name": "13 WEEK TREASURY BILL",
@@ -144,6 +156,30 @@
       "forward_eps": null,
       "ma200": 3.79,
       "above_ma200_pct": 12.4
+    },
+    "TIP": {
+      "symbol": "TIP",
+      "name": "iShares TIPS Bond ETF",
+      "price": 105.15,
+      "change_pct": 0.24,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
+      "ma200": 105.79,
+      "above_ma200_pct": -0.6
+    },
+    "IEF": {
+      "symbol": "IEF",
+      "name": "iShares 7-10 Year Treasury Bond",
+      "price": 92.03,
+      "change_pct": 0.33,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
+      "ma200": 91.56,
+      "above_ma200_pct": 0.51
     },
     "HYG": {
       "symbol": "HYG",
@@ -171,25 +207,34 @@
     }
   },
   "fred": {
-    "tips_10y": null,
+    "tips_10y": {
+      "date": "2026-12-16",
+      "value": 2.58
+    },
     "ust_10y": {
-      "date": "",
+      "date": "2026-12-16",
       "value": 4.86
     },
-    "ust_2y": null,
-    "ust_1y": null,
+    "ust_2y": {
+      "date": "2026-12-16",
+      "value": 4.55
+    },
+    "ust_1y": {
+      "date": "2026-12-16",
+      "value": 4.55
+    },
     "hy_spread": {
-      "date": "",
+      "date": "2026-12-16",
       "value": 3.21
     },
     "fed_funds": {
-      "date": "",
+      "date": "2026-12-16",
       "value": 4.26
     }
   },
   "derived": {
-    "curve_10_2": null,
-    "implied_path_bp": null,
+    "curve_10_2": 0.31,
+    "implied_path_bp": -29.0,
     "erp": -0.07,
     "rsp_vs_spy_1d": 0.32,
     "shiller_cape": 35.7,
