@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-16 11:12:20 UTC",
+  "updated_at_utc": "2026-12-16 11:53:04 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 24.6,
-      "change_pct": -0.04,
+      "price": 24.54,
+      "change_pct": -0.28,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.92,
-      "above_ma200_pct": 29.99
+      "above_ma200_pct": 29.67
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -19,9 +19,9 @@
       "price": 6984.58,
       "change_pct": -1.15,
       "trailing_pe": 20.89,
-      "forward_pe": 18.85,
+      "forward_pe": 18.86,
       "trailing_eps": 33.39,
-      "forward_eps": 370.53,
+      "forward_eps": 370.34,
       "ma200": 7374.58,
       "above_ma200_pct": -5.29
     },
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.3,
-      "change_pct": 0.35,
+      "price": 106.33,
+      "change_pct": 0.39,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.6,
-      "above_ma200_pct": 5.67
+      "above_ma200_pct": 5.7
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -328,9 +328,9 @@
       "price": 294.09,
       "change_pct": -2.91,
       "trailing_pe": 12.34,
-      "forward_pe": 11.31,
+      "forward_pe": 11.33,
       "trailing_eps": 23.54,
-      "forward_eps": 25.67,
+      "forward_eps": 25.64,
       "ma200": 323.74,
       "above_ma200_pct": -9.16
     },
