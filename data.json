@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-16 13:37:30 UTC",
+  "updated_at_utc": "2026-12-16 14:28:22 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 24.48,
-      "change_pct": -3.62,
+      "price": 24.56,
+      "change_pct": -3.31,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.9,
-      "above_ma200_pct": 29.5
+      "above_ma200_pct": 29.92
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,38 +112,38 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.3,
-      "change_pct": 0.55,
+      "price": 106.34,
+      "change_pct": 0.58,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.63,
-      "above_ma200_pct": 5.64
+      "above_ma200_pct": 5.67
     },
     "^TNX": {
       "symbol": "^TNX",
       "name": "10-Year Bond",
-      "price": 4.87,
-      "change_pct": 0.7,
+      "price": 4.88,
+      "change_pct": 0.74,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.68,
-      "above_ma200_pct": 4.2
+      "above_ma200_pct": 4.24
     },
     "^FVX": {
       "symbol": "^FVX",
       "name": "Treasury Yield 5 Years",
       "price": 4.7,
-      "change_pct": 0.53,
+      "change_pct": 0.49,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.41,
-      "above_ma200_pct": 6.61
+      "above_ma200_pct": 6.56
     },
     "^IRX": {
       "symbol": "^IRX",
@@ -209,11 +209,11 @@
   "fred": {
     "tips_10y": {
       "date": "2026-12-16",
-      "value": 2.62
+      "value": 2.63
     },
     "ust_10y": {
       "date": "2026-12-16",
-      "value": 4.87
+      "value": 4.88
     },
     "ust_2y": {
       "date": "2026-12-16",
@@ -233,9 +233,9 @@
     }
   },
   "derived": {
-    "curve_10_2": 0.32,
+    "curve_10_2": 0.33,
     "implied_path_bp": -27.0,
-    "erp": -0.08,
+    "erp": -0.09,
     "rsp_vs_spy_1d": -0.06,
     "shiller_cape": 35.7,
     "buffett_indicator": 234.0,
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 23.8,
+    "score": 23.6,
     "rating": "extreme fear",
     "components": [
       {
@@ -265,7 +265,7 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 24.6,
+        "score": 23.6,
         "rating": "extreme fear"
       },
       {
