@@ -1,26 +1,26 @@
 {
-  "updated_at_utc": "2026-12-16 08:38:13 UTC",
+  "updated_at_utc": "2026-12-16 09:06:49 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 24.43,
-      "change_pct": -0.73,
+      "price": 24.39,
+      "change_pct": -0.89,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.92,
-      "above_ma200_pct": 29.1
+      "above_ma200_pct": 28.89
     },
     "^GSPC": {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "price": 6984.58,
       "change_pct": -1.15,
-      "trailing_pe": null,
+      "trailing_pe": 20.89,
       "forward_pe": null,
-      "trailing_eps": null,
+      "trailing_eps": 33.39,
       "forward_eps": null,
       "ma200": 7374.58,
       "above_ma200_pct": -5.29
@@ -42,9 +42,9 @@
       "name": "NASDAQ-100",
       "price": 25951.63,
       "change_pct": -1.37,
-      "trailing_pe": null,
+      "trailing_pe": 23.53,
       "forward_pe": null,
-      "trailing_eps": null,
+      "trailing_eps": 26.85,
       "forward_eps": null,
       "ma200": 28202.93,
       "above_ma200_pct": -7.98
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.15,
-      "change_pct": 0.22,
+      "price": 106.23,
+      "change_pct": 0.3,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.6,
-      "above_ma200_pct": 5.53
+      "above_ma200_pct": 5.6
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -166,7 +166,47 @@
     "etf_net_flow_b": 40.9,
     "inst_allocation_pct": 71.9
   },
-  "cnn_fear_greed": null,
+  "cnn_fear_greed": {
+    "score": 22.1,
+    "rating": "extreme fear",
+    "components": [
+      {
+        "label": "市場動量",
+        "score": 1.2,
+        "rating": "extreme fear"
+      },
+      {
+        "label": "股價強度",
+        "score": 34.4,
+        "rating": "fear"
+      },
+      {
+        "label": "市場廣度",
+        "score": 43.8,
+        "rating": "fear"
+      },
+      {
+        "label": "看跌看漲期權比",
+        "score": 12.6,
+        "rating": "extreme fear"
+      },
+      {
+        "label": "垃圾債需求",
+        "score": 4.4,
+        "rating": "extreme fear"
+      },
+      {
+        "label": "波動率",
+        "score": 50.0,
+        "rating": "neutral"
+      },
+      {
+        "label": "避險需求",
+        "score": 8.0,
+        "rating": "extreme fear"
+      }
+    ]
+  },
   "watchlist": [
     {
       "symbol": "QQQM",
