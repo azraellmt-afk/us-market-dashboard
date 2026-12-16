@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>美股估值、情緒與個股監控儀表盤</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #182132;
+      --border: #253248;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --up-color: #ef4444;   /* 預設紅漲 */
+      --down-color: #22c55e; /* 預設綠跌 */
+    }
+    body.us-color-mode {
+      --up-color: #22c55e;   /* 美股習慣綠漲 */
+      --down-color: #ef4444; /* 美股習慣紅跌 */
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .title { font-size: 18px; font-weight: 700; margin: 0; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .pill-label { font-size: 11px; color: var(--muted); }
+    .pill-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 14px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-result-wrap { margin-bottom: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+      .header { flex-direction: row; justify-content: space-between; align-items: center; }
+      .pills { grid-template-columns: repeat(3, minmax(110px, auto)); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      position: relative;
+    }
+    .card.highlight { border-color: var(--accent); background: #142033; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .q-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      border: none;
+      padding: 0;
+      margin-left: 5px;
+    }
+    .val { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .up { color: var(--up-color); }
+    .down { color: var(--down-color); }
+    .bar-track {
+      height: 6px;
+      background: #243044;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .comp-row:last-child { border-bottom: none; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .modal-desc { font-size: 13px; color: var(--text); white-space: pre-line; }
+    .modal-close { margin-top: 14px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1 class="title">美股估值、情緒與個股監控儀表盤</h1>
+          <div class="meta" id="syncTime">正在讀取最新數據...</div>
+        </div>
+        <div class="controls">
+          <button id="toggleModeBtn">切換：紅漲綠跌</button>
+          <button id="reloadBtn">立即重新整理</button>
+        </div>
+      </div>
+      <div class="pills">
+        <div class="pill">
+          <div class="pill-label">恐慌等級</div>
+          <div class="pill-val up" id="pillFear">--</div>
+        </div>
+        <div class="pill">
+          <div class="pill-label">估值水位</div>
+          <div class="pill-val" style="color:var(--warn)" id="pillVal">--</div>
+        </div>
+        <div class="pill">
+          <div class="pill-label">利率與流動性</div>
+          <div class="pill-val" id="pillLiq">--</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>一、 市場恐慌與情緒監控</span></div>
+    <div class="grid" id="sentimentGrid"></div>
+
+    <div class="section-title"><span>二、 核心指數估值、Forward PE 與 EPS</span></div>
+    <div class="grid" id="valuationGrid"></div>
+
+    <div class="section-title"><span>三、 宏觀利率、TIPS 實質利率、黃金與資金面</span></div>
+    <div class="grid" id="macroGrid"></div>
+
+    <div class="section-title"><span>四、 個股 / ETF 即時查詢與自選監控</span></div>
+    <div class="search-bar">
+      <input type="text" id="tickerInput" class="search-input" placeholder="輸入美股代碼即時查詢（如 CVX、TSM、NVDA）" />
+      <button class="btn-primary" id="searchBtn">查詢</button>
+    </div>
+    <div class="search-result-wrap" id="searchResultWrap"></div>
+    <div class="grid" id="watchlistGrid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">指標說明</div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <button class="modal-close" id="modalClose">關閉</button>
+    </div>
+  </div>
+
+  <script>
+    const EXPLANATIONS = {
+      vix: "CBOE VIX 恐慌指數：由標普 500 近月與次月期權隱含波動率加權計算，反映未來 30 天年化波動率預期。",
+      cnn: "CNN 恐懼與貪婪指數：由市場動量、股價強度、市場廣度、看跌看漲期權比、垃圾債需求、波動率與避險需求 7 項指標合成（0=極度恐懼，100=極度貪婪）。",
+      sp_val: "標普 500 估值與 EPS：包含靜態 PE、Forward PE（未來 12 個月預期本益比）及市場隱含/財報 EPS（缺值時自動以 SPY 補充）。",
+      ndx_val: "納斯達克 100 估值與 EPS：涵蓋納指 100 靜態 PE、Forward PE 與 EPS 預期（缺值時自動以 QQQ 補充）。",
+      dji_val: "道瓊工業指數估值：反映傳統藍籌股整體本益比水位。",
+      cape_buffett: "席勒市盈率（Shiller CAPE）與巴菲特指標：經通膨調整的 10 年週期本益比，以及股市總市值相對 GDP 的整體泡沫水位。",
+      tips: "10 年期 TIPS 實質利率（FRED: DFII10）：扣除通膨預期後的真實無風險利率，直接影響科技股估值倍數與黃金（GLD）持有成本。",
+      rates: "10 年期與 2 年期美債殖利率及利差（10Y - 2Y）：觀察長短端利率水準與殖利率曲線斜率變化。",
+      fed_path: "聯邦基金利率與隱含路徑：透過短端利率差估算市場對未來利率走向的定價（正值偏寬鬆/降息，負值偏緊縮/升息）。",
+      credit_dxy: "高收益債利差（FRED: BAMLH0A0HYM2）與美元指數（DXY）：衡量信用風險偏好與全球美元流動性。",
+      breadth_flow: "市場廣度與資金流：包含 RSP vs SPY 表現差、52 週新高/新低家數與 ETF 資金流/機構倉位。",
+      gld: "黃金 ETF（GLD）：追蹤現貨黃金價格表現與 200 日均線趨勢，作為通膨對沖與避險資產參考。"
+    };
+
+    const modal = document.getElementById("infoModal");
+    function openInfo(key, title) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = EXPLANATIONS[key] || "指標數據由自動腳本定期更新。";
+      modal.classList.add("show");
+    }
+    document.getElementById("modalClose").onclick = () => modal.classList.remove("show");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("show"); };
+
+    const toggleBtn = document.getElementById("toggleModeBtn");
+    toggleBtn.onclick = () => {
+      document.body.classList.toggle("us-color-mode");
+      const isUS = document.body.classList.contains("us-color-mode");
+      toggleBtn.textContent = isUS ? "切換：綠漲紅跌(美股)" : "切換：紅漲綠跌";
+      if (window.__latestData) renderAll(window.__latestData);
+    };
+
+    function fmtChange(pct) {
+      if (pct === null || pct === undefined || Number.isNaN(pct)) return "--";
+      const cls = pct >= 0 ? "up" : "down";
+      const sign = pct >= 0 ? "+" : "";
+      return `<span class="${cls}">${sign}${pct.toFixed(2)}%</span>`;
+    }
+
+    function makeCard({ id, title, value, sub, barPct }) {
+      return `
+        <div class="card">
+          <div class="card-head">
+            <span>${title}</span>
+            <button class="q-btn" onclick="openInfo('${id}', '${title.replace(/'/g, "\\'")}')">?</button>
+          </div>
+          <div class="val">${value}</div>
+          <div class="sub">${sub || ""}</div>
+          ${barPct !== undefined && barPct !== null ? `
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${Math.max(0, Math.min(100, barPct))}%"></div>
+            </div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderStockCard(item, isHighlight = false) {
+      const maStr = item.above_ma200_pct !== null && item.above_ma200_pct !== undefined
+        ? `${item.above_ma200_pct >= 0 ? "+" : ""}${item.above_ma200_pct}%`
+        : "--";
+      return `
+        <div class="card ${isHighlight ? "highlight" : ""}">
+          <div class="card-head">
+            <span><strong>${item.symbol}</strong> · ${item.name}</span>
+            <span>${fmtChange(item.change_pct)}</span>
+          </div>
+          <div class="val">${item.price ? "$" + item.price : "--"}</div>
+          <div class="sub">
+            PE：<strong>${item.trailing_pe ?? "--"}x</strong> / Fwd PE：<strong>${item.forward_pe ?? "--"}x</strong><br>
+            EPS（TTM/Fwd）：${item.trailing_eps ?? "--"} / ${item.forward_eps ?? "--"}<br>
+            200MA 乖離：${maStr}
+          </div>
+        </div>
+      `;
+    }
+
+    async function queryTicker() {
+      const input = document.getElementById("tickerInput");
+      const wrap = document.getElementById("searchResultWrap");
+      const sym = input.value.trim().toUpperCase();
+      if (!sym) return;
+
+      const d = window.__latestData;
+      if (d) {
+        const inWatch = (d.watchlist || []).find(x => x.symbol.toUpperCase() === sym);
+        if (inWatch) {
+          wrap.innerHTML = renderStockCard(inWatch, true);
+          return;
+        }
+        if (d.market && d.market[sym]) {
+          wrap.innerHTML = renderStockCard(d.market[sym], true);
+          return;
+        }
+      }
+
+      wrap.innerHTML = `<div class="card highlight"><div class="sub">正在即時查詢 ${sym} 報價與估值數據...</div></div>`;
+      try {
+        const targetUrl = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=price,summaryDetail,defaultKeyStatistics`;
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+        const res = await fetch(proxyUrl);
+        const raw = await res.json();
+        const parsed = JSON.parse(raw.contents);
+        const result = parsed?.quoteSummary?.result?.[0];
+        if (!result) throw new Error("查無此代碼或暫時無法取得報價");
+
+        const priceObj = result.price || {};
+        const sumObj = result.summaryDetail || {};
+        const statObj = result.defaultKeyStatistics || {};
+
+        const price = priceObj.regularMarketPrice?.raw ?? null;
+        const chgPct = priceObj.regularMarketChangePercent?.raw !== undefined
+          ? Number((priceObj.regularMarketChangePercent.raw * 100).toFixed(2))
+          : null;
+        const tPe = sumObj.trailingPE?.raw ? Number(sumObj.trailingPE.raw.toFixed(2)) : null;
+        const fPe = statObj.forwardPE?.raw ? Number(statObj.forwardPE.raw.toFixed(2)) : null;
+        const tEps = statObj.trailingEps?.raw ? Number(statObj.trailingEps.raw.toFixed(2)) : (price && tPe ? Number((price / tPe).toFixed(2)) : null);
+        const fEps = statObj.forwardEps?.raw ? Number(statObj.forwardEps.raw.toFixed(2)) : (price && fPe ? Number((price / fPe).toFixed(2)) : null);
+        const ma200 = sumObj.twoHundredDayAverage?.raw ?? null;
+        const aboveMa = (price && ma200) ? Number(((price - ma200) / ma200 * 100).toFixed(2)) : null;
+
+        wrap.innerHTML = renderStockCard({
+          symbol: sym,
+          name: priceObj.shortName || sym,
+          price: price ? Number(price.toFixed(2)) : null,
+          change_pct: chgPct,
+          trailing_pe: tPe,
+          forward_pe: fPe,
+          trailing_eps: tEps,
+          forward_eps: fEps,
+          above_ma200_pct: aboveMa
+        }, true);
+      } catch (e) {
+        wrap.innerHTML = `<div class="card"><div class="sub">無法取得 <strong>${sym}</strong> 的即時數據（請確認美股代碼是否正確，或將該代碼加入 <code>fetch_data.py</code> 的自選清單中由後端定時抓取）。</div></div>`;
+      }
+    }
+
+    document.getElementById("searchBtn").onclick = queryTicker;
+    document.getElementById("tickerInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") queryTicker();
+    });
+
+    function renderAll(data) {
+      const m = data.market || {};
+      const f = data.fred || {};
+      const d = data.derived || {};
+      const cnn = data.cnn_fear_greed;
+
+      document.getElementById("syncTime").textContent = `資料更新：${data.updated_at_utc || "--"}（每 5 分鐘自動刷新）`;
+
+      const vix = m["^VIX"] || {};
+      const vixVal = vix.price ?? "--";
+      const cnnScore = cnn ? cnn.score : "--";
+
+      document.getElementById("pillFear").textContent =
+        (typeof vix.price === "number" && vix.price >= 20) || (typeof cnnScore === "number" && cnnScore <= 35)
+          ? "偏恐慌 / 避險"
+          : "中性 / 平穩";
+      document.getElementById("pillVal").textContent =
+        d.shiller_cape >= 35 ? "偏高（注意估值）" : "合理區間";
+
+      const tipsNum = f.tips_10y && typeof f.tips_10y.value === "number" ? f.tips_10y.value : null;
+      document.getElementById("pillLiq").textContent =
+        tipsNum !== null ? (tipsNum > 1.8 ? "實質利率偏高" : "中性觀察") : "中性觀察";
+
+      // 一、恐慌與情緒
+      let cnnSub = cnn ? `情緒評級：${cnn.rating}` : "暫無即時情緒明細";
+      if (cnn && Array.isArray(cnn.components) && cnn.components.length) {
+        cnnSub += `<div style="margin-top:8px;">` + cnn.components.map(c =>
+          `<div class="comp-row"><span>${c.label}</span><strong>${c.score ?? "--"}</strong></div>`
+        ).join("") + `</div>`;
+      }
+
+      document.getElementById("sentimentGrid").innerHTML = [
+        makeCard({
+          id: "vix",
+          title: "CBOE VIX 恐慌指數",
+          value: vixVal,
+          sub: `日變動：${fmtChange(vix.change_pct)}`,
+          barPct: typeof vix.price === "number" ? (vix.price / 50) * 100 : null
+        }),
+        makeCard({
+          id: "cnn",
+          title: "CNN 恐懼與貪婪指數",
+          value: `${cnnScore} <span style="font-size:13px;color:var(--muted)">/ 100</span>`,
+          sub: cnnSub,
+          barPct: typeof cnnScore === "number" ? cnnScore : null
+        })
+      ].join("");
+
+      // 二、核心指數估值、Forward PE 與 EPS
+      const gspc = m["^GSPC"] || {};
+      const ndx = m["^NDX"] || {};
+      const dji = m["^DJI"] || {};
+
+      document.getElementById("valuationGrid").innerHTML = [
+        makeCard({
+          id: "sp_val",
+          title: "標普 500 估值與 EPS",
+          value: gspc.trailing_pe !== null && gspc.trailing_pe !== undefined ? `PE ${gspc.trailing_pe}x` : "--",
+          sub: `Forward PE：<strong>${gspc.forward_pe !== null && gspc.forward_pe !== undefined ? gspc.forward_pe + "x" : "--"}</strong><br>EPS：TTM ${gspc.trailing_eps ?? "--"} / Fwd ${gspc.forward_eps ?? "--"}`
+        }),
+        makeCard({
+          id: "ndx_val",
+          title: "納斯達克 100 估值與 EPS",
+          value: ndx.trailing_pe !== null && ndx.trailing_pe !== undefined ? `PE ${ndx.trailing_pe}x` : "--",
+          sub: `Forward PE：<strong>${ndx.forward_pe !== null && ndx.forward_pe !== undefined ? ndx.forward_pe + "x" : "--"}</strong><br>EPS：TTM ${ndx.trailing_eps ?? "--"} / Fwd ${ndx.forward_eps ?? "--"}`
+        }),
+        makeCard({
+          id: "dji_val",
+          title: "道瓊工業指數 PE",
+          value: dji.trailing_pe !== null && dji.trailing_pe !== undefined ? `${dji.trailing_pe}x` : "--",
+          sub: `指數點位：${dji.price ?? "--"}（${fmtChange(dji.change_pct)}）`
+        }),
+        makeCard({
+          id: "cape_buffett",
+          title: "席勒 CAPE 與巴菲特指標",
+          value: `${d.shiller_cape ?? "--"}x`,
+          sub: `巴菲特指標：<strong>${d.buffett_indicator ?? "--"}%</strong>｜股債利差 ERP：<strong>${d.erp !== null && d.erp !== undefined ? d.erp + "%" : "--"}</strong>`
+        })
+      ].join("");
+
+      // 三、宏觀利率、TIPS、黃金與資金面
+      const gld = m["GLD"] || {};
+      const tips = tipsNum !== null ? `${tipsNum.toFixed(2)}%` : "--";
+      const y10Val = (f.ust_10y && typeof f.ust_10y.value === "number")
+        ? f.ust_10y.value.toFixed(2)
+        : (m["^TNX"]?.price ?? "--");
+      const y2Val = (f.ust_2y && typeof f.ust_2y.value === "number")
+        ? f.ust_2y.value.toFixed(2)
+        : "--";
+      const hyVal = (f.hy_spread && typeof f.hy_spread.value === "number")
+        ? `${f.hy_spread.value.toFixed(2)}%`
+        : "--";
+      const dxy = m["DX-Y.NYB"] || {};
+
+      document.getElementById("macroGrid").innerHTML = [
+        makeCard({
+          id: "tips",
+          title: "10 年期 TIPS 實質利率",
+          value: tips,
+          sub: `FRED DFII10（資料日：${f.tips_10y?.date || "--"}）`
+        }),
+        makeCard({
+          id: "rates",
+          title: "10Y / 2Y 美債與曲線利差",
+          value: `${y10Val}% / ${y2Val}%`,
+          sub: `10Y - 2Y 利差：<strong>${d.curve_10_2 !== null && d.curve_10_2 !== undefined ? (d.curve_10_2 >= 0 ? "+" : "") + d.curve_10_2 + "%" : "--"}</strong>`
+        }),
+        makeCard({
+          id: "fed_path",
+          title: "聯邦基金利率與隱含路徑",
+          value: (f.fed_funds && typeof f.fed_funds.value === "number") ? `${f.fed_funds.value.toFixed(2)}%` : "--",
+          sub: `1M-1Y 隱含利差：<strong>${d.implied_path_bp ?? "--"} bp</strong>`
+        }),
+        makeCard({
+          id: "credit_dxy",
+          title: "高收益債利差與美元指數",
+          value: hyVal,
+          sub: `美元指數 DXY：<strong>${dxy.price ?? "--"}</strong>（${fmtChange(dxy.change_pct)}）`
+        }),
+        makeCard({
+          id: "gld",
+          title: "黃金 ETF（GLD）",
+          value: gld.price ? `$${gld.price}` : "--",
+          sub: `日變動：${fmtChange(gld.change_pct)}｜200MA：${gld.ma200 ? "$" + gld.ma200 : "--"}`
+        }),
+        makeCard({
+          id: "breadth_flow",
+          title: "市場廣度與資金流",
+          value: `52W 淨差 ${d.new_highs_52w - d.new_lows_52w}`,
+          sub: `52W 新高/新低：${d.new_highs_52w}/${d.new_lows_52w}<br>RSP-SPY 差：${d.rsp_vs_spy_1d ?? "--"}%｜ETF 流：${d.etf_net_flow_b ?? "--"}B`
+        })
+      ].join("");
+
+      // 四、自選個股 / ETF（去重渲染）
+      const seen = new Set();
+      const wl = (data.watchlist || []).filter(item => {
+        const k = (item.symbol || "").toUpperCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      document.getElementById("watchlistGrid").innerHTML = wl.map(item => renderStockCard(item, false)).join("");
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("尚未產生 data.json");
+        const data = await res.json();
+        window.__latestData = data;
+        renderAll(data);
+      } catch (err) {
+        document.getElementById("syncTime").textContent =
+          "等待首次雲端抓取（請先至 GitHub Actions 手動執行一次工作流程）";
+      }
+    }
+
+    document.getElementById("reloadBtn").onclick = loadData;
+    loadData();
+    setInterval(loadData, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
