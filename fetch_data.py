@@ -1,89 +1,144 @@
 import json
-import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 
 import yfinance as yf
 
 
-def fetch_fred_series(series_id: str, limit: int = 5):
-  """直接抓取聯準會 FRED 公開 CSV 最新數值"""
-  url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-  try:
-    with urllib.request.urlopen(req, timeout=15) as resp:
-      lines = resp.read().decode("utf-8").splitlines()
-    valid = []
-    for line in lines[1:]:
-      parts = line.strip().split(",")
-      if len(parts) == 2 and parts[1] not in ("", ".", "NaN"):
-        valid.append((parts[0], float(parts[1])))
-    if not valid:
-      return None
-    latest_date, latest_val = valid[-1]
-    prev_val = valid[-2][1] if len(valid) >= 2 else latest_val
-    return {
-        "date": latest_date,
-        "value": latest_val,
-        "change": round(latest_val - prev_val, 4),
-    }
-  except Exception as e:
-    print(f"FRED {series_id} 抓取失敗: {e}")
-    return None
+def fetch_url_text(url: str, headers: dict = None, timeout: int = 15):
+  base_headers = {
+      "User-Agent": (
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+          " (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      ),
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "en-US,en;q=0.9",
+  }
+  if headers:
+    base_headers.update(headers)
+  req = urllib.request.Request(url, headers=base_headers)
+  with urllib.request.urlopen(req, timeout=timeout) as resp:
+    return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_fred_series(series_id: str):
+  """抓取聯準會 FRED 公開 CSV 最新有效數值"""
+  urls = [
+      f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
+      f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&vintage_date=9999-12-31",
+  ]
+  for url in urls:
+    try:
+      text = fetch_url_text(url, headers={"Referer": "https://fred.stlouisfed.org/"})
+      lines = text.splitlines()
+      valid = []
+      for line in lines[1:]:
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) >= 2 and parts[1] not in ("", ".", "NaN", "None"):
+          try:
+            valid.append((parts[0], float(parts[1])))
+          except ValueError:
+            continue
+      if valid:
+        latest_date, latest_val = valid[-1]
+        prev_val = valid[-2][1] if len(valid) >= 2 else latest_val
+        return {
+            "date": latest_date,
+            "value": round(latest_val, 4),
+            "change": round(latest_val - prev_val, 4),
+        }
+    except Exception as e:
+      print(f"FRED {series_id} 嘗試失敗 ({url}): {e}")
+  return None
 
 
 def fetch_cnn_fear_greed():
-  """抓取 CNN Fear & Greed 公開 JSON"""
-  url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
-  headers = {
-      "User-Agent": (
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-          " (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-      ),
-      "Referer": "https://www.cnn.com/markets/fear-and-greed",
-  }
-  req = urllib.request.Request(url, headers=headers)
+  """抓取 CNN Fear & Greed 數據，含備援路徑"""
+  endpoints = [
+      "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
+      "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/",
+  ]
+  sub_keys = [
+      ("market_momentum_sp500", "市場動量"),
+      ("stock_price_strength", "股價強度"),
+      ("stock_price_breadth", "市場廣度"),
+      ("put_call_options", "看跌看漲期權比"),
+      ("junk_bond_demand", "垃圾債需求"),
+      ("market_volatility_vix", "波動率"),
+      ("safe_haven_demand", "避險需求"),
+  ]
+  for ep in endpoints:
+    try:
+      raw = fetch_url_text(
+          ep,
+          headers={
+              "Referer": "https://www.cnn.com/markets/fear-and-greed",
+              "Origin": "https://www.cnn.com",
+              "Accept": "application/json, text/plain, */*",
+          },
+      )
+      data = json.loads(raw)
+      fg = data.get("fear_and_greed") or {}
+      score = fg.get("score")
+      if score is not None:
+        components = []
+        for key, label in sub_keys:
+          item = data.get(key) or {}
+          c_score = item.get("score")
+          components.append({
+              "label": label,
+              "score": round(float(c_score), 1) if c_score is not None else None,
+              "rating": item.get("rating", ""),
+          })
+        return {
+            "score": round(float(score), 1),
+            "rating": fg.get("rating", "N/A"),
+            "components": components,
+        }
+    except Exception as e:
+      print(f"CNN Fear & Greed 抓取失敗 ({ep}): {e}")
+
+  # 備援：嘗試從 CNN 網頁內嵌 JSON 解析分數
   try:
-    with urllib.request.urlopen(req, timeout=15) as resp:
-      data = json.loads(resp.read().decode("utf-8"))
-    fg = data.get("fear_and_greed", {})
-    sub_keys = [
-        ("market_momentum_sp500", "市場動量"),
-        ("stock_price_strength", "股價強度"),
-        ("stock_price_breadth", "市場廣度"),
-        ("put_call_options", "看跌看漲期權比"),
-        ("junk_bond_demand", "垃圾債需求"),
-        ("market_volatility_vix", "波動率"),
-        ("safe_haven_demand", "避險需求"),
-    ]
-    components = []
-    for key, label in sub_keys:
-      item = data.get(key, {})
-      score = item.get("score")
-      components.append({
-          "label": label,
-          "score": round(float(score), 1) if score is not None else None,
-          "rating": item.get("rating", ""),
-      })
-    return {
-        "score": round(float(fg.get("score", 0)), 1),
-        "rating": fg.get("rating", "N/A"),
-        "components": components,
-    }
+    html = fetch_url_text(
+        "https://www.cnn.com/markets/fear-and-greed",
+        headers={"Referer": "https://www.cnn.com/"},
+    )
+    m = re.search(r'"fear_and_greed"\s*:\s*\{[^}]*"score"\s*:\s*([0-9.]+)[^}]*"rating"\s*:\s*"([^"]+)"', html)
+    if m:
+      return {
+          "score": round(float(m.group(1)), 1),
+          "rating": m.group(2),
+          "components": [],
+      }
   except Exception as e:
-    print(f"CNN Fear & Greed 抓取失敗: {e}")
-    return None
+    print(f"CNN 網頁備援解析失敗: {e}")
+
+  return None
 
 
 def get_quote_info(ticker_obj, symbol: str):
   """安全取得單一標的現價、漲跌、PE、Forward PE、EPS 與 200 日均線狀態"""
   info = {}
-  try:
-    info = ticker_obj.info or {}
-  except Exception:
-    info = {}
+  fast = {}
+  if ticker_obj is not None:
+    try:
+      info = ticker_obj.info or {}
+    except Exception:
+      info = {}
+    try:
+      fast = dict(ticker_obj.fast_info) if getattr(ticker_obj, "fast_info", None) else {}
+    except Exception:
+      fast = {}
 
-  hist = ticker_obj.history(period="1y")
+  hist = None
+  if ticker_obj is not None:
+    try:
+      hist = ticker_obj.history(period="1y")
+    except Exception:
+      hist = None
+
   price = None
   prev_close = None
   change_pct = None
@@ -104,29 +159,37 @@ def get_quote_info(ticker_obj, symbol: str):
         above_ma200_pct = round((price - ma200) / ma200 * 100, 2)
 
   if price is None:
-    price = info.get("regularMarketPrice") or info.get("currentPrice")
+    price = (
+        info.get("regularMarketPrice")
+        or info.get("currentPrice")
+        or fast.get("lastPrice")
+        or fast.get("previousClose")
+    )
+  if change_pct is None and price is not None:
+    ref_prev = prev_close or fast.get("previousClose") or info.get("regularMarketPreviousClose")
+    if ref_prev and float(ref_prev) != 0:
+      change_pct = round((float(price) - float(ref_prev)) / float(ref_prev) * 100, 2)
 
   trailing_pe = info.get("trailingPE")
   forward_pe = info.get("forwardPE")
   trailing_eps = info.get("trailingEps")
   forward_eps = info.get("forwardEps")
 
-  # 若 ETF 沒有直接提供 EPS，可用 價格 / PE 反推市場隱含 EPS
   implied_trailing_eps = (
-      round(price / trailing_pe, 2)
-      if (price and trailing_pe and trailing_pe > 0)
+      round(float(price) / float(trailing_pe), 2)
+      if (price and trailing_pe and float(trailing_pe) > 0)
       else None
   )
   implied_forward_eps = (
-      round(price / forward_pe, 2)
-      if (price and forward_pe and forward_pe > 0)
+      round(float(price) / float(forward_pe), 2)
+      if (price and forward_pe and float(forward_pe) > 0)
       else None
   )
 
   return {
       "symbol": symbol,
       "name": info.get("shortName") or info.get("longName") or symbol,
-      "price": round(price, 2) if price is not None else None,
+      "price": round(float(price), 2) if price is not None else None,
       "change_pct": change_pct,
       "trailing_pe": round(float(trailing_pe), 2) if trailing_pe else None,
       "forward_pe": round(float(forward_pe), 2) if forward_pe else None,
@@ -140,9 +203,19 @@ def get_quote_info(ticker_obj, symbol: str):
           if forward_eps is not None
           else implied_forward_eps
       ),
-      "ma200": round(ma200, 2) if ma200 is not None else None,
+      "ma200": round(float(ma200), 2) if ma200 is not None else None,
       "above_ma200_pct": above_ma200_pct,
   }
+
+
+def fill_index_from_etf(index_obj: dict, etf_obj: dict):
+  """若指數本身缺少 PE / Forward PE / EPS，從對應 ETF 補充"""
+  if not etf_obj:
+    return index_obj
+  for k in ("trailing_pe", "forward_pe", "trailing_eps", "forward_eps"):
+    if index_obj.get(k) is None and etf_obj.get(k) is not None:
+      index_obj[k] = etf_obj[k]
+  return index_obj
 
 
 def main():
@@ -160,25 +233,24 @@ def main():
       "^TNX",
       "^IRX",
   ]
-  watchlist_symbols = ["QQQM", "SCHD", "AXP", "JPM", "V", "UNH"]
+  # 去重並維持順序
+  watchlist_symbols = list(dict.fromkeys(["QQQM", "SCHD", "AXP", "JPM", "V", "UNH"]))
 
-  all_tickers = yf.Tickers(" ".join(list(dict.fromkeys(symbols_core + watchlist_symbols))))
+  combined_syms = list(dict.fromkeys(symbols_core + watchlist_symbols))
+  all_tickers = yf.Tickers(" ".join(combined_syms))
 
   market_data = {}
   for sym in symbols_core:
     market_data[sym] = get_quote_info(all_tickers.tickers.get(sym), sym)
 
+  # 以 SPY / QQQ 補充 ^GSPC / ^NDX 缺少的估值與 EPS
+  fill_index_from_etf(market_data.get("^GSPC", {}), market_data.get("SPY", {}))
+  fill_index_from_etf(market_data.get("^NDX", {}), market_data.get("QQQ", {}))
+
   watchlist_data = []
   for sym in watchlist_symbols:
     watchlist_data.append(get_quote_info(all_tickers.tickers.get(sym), sym))
 
-  # FRED 宏觀指標：
-  # DFII10: 10年期 TIPS 實質利率
-  # DGS10: 10年期美債殖利率
-  # DGS2: 2年期美債殖利率
-  # DGS1: 1年期美債殖利率
-  # BAMLH0A0HYM2: ICE BofA 高收益債期權調整利差
-  # DFF: 聯邦基金有效利率
   fred_data = {
       "tips_10y": fetch_fred_series("DFII10"),
       "ust_10y": fetch_fred_series("DGS10"),
@@ -188,34 +260,40 @@ def main():
       "fed_funds": fetch_fred_series("DFF"),
   }
 
-  # 計算殖利率曲線利差 (10Y - 2Y) 與 1M-1Y 隱含利率路徑 (bp)
-  y10 = market_data.get("^TNX", {}).get("price") or (
-      fred_data["ust_10y"]["value"] if fred_data.get("ust_10y") else None
+  # 殖利率備援：若 FRED 暫時無資料，改用 Yahoo 公債殖利率指數
+  y10 = (
+      fred_data["ust_10y"]["value"]
+      if (fred_data.get("ust_10y") and fred_data["ust_10y"].get("value") is not None)
+      else market_data.get("^TNX", {}).get("price")
   )
-  y2 = fred_data["ust_2y"]["value"] if fred_data.get("ust_2y") else None
-  y1 = fred_data["ust_1y"]["value"] if fred_data.get("ust_1y") else None
+  y2 = (
+      fred_data["ust_2y"]["value"]
+      if (fred_data.get("ust_2y") and fred_data["ust_2y"].get("value") is not None)
+      else None
+  )
+  y1 = (
+      fred_data["ust_1y"]["value"]
+      if (fred_data.get("ust_1y") and fred_data["ust_1y"].get("value") is not None)
+      else None
+  )
   m1 = market_data.get("^IRX", {}).get("price")
 
-  curve_10_2 = round(y10 - y2, 2) if (y10 is not None and y2 is not None) else None
+  curve_10_2 = round(float(y10) - float(y2), 2) if (y10 is not None and y2 is not None) else None
   implied_path_bp = (
-      round((m1 - y1) * 100, 1) if (m1 is not None and y1 is not None) else None
+      round((float(m1) - float(y1)) * 100, 1) if (m1 is not None and y1 is not None) else None
   )
 
-  # 計算股債利差 ERP = (100 / 標普PE) - 10Y美債殖利率
-  sp_pe = market_data.get("^GSPC", {}).get("trailing_pe") or market_data.get(
-      "SPY", {}
-  ).get("trailing_pe")
+  sp_pe = market_data.get("^GSPC", {}).get("trailing_pe") or market_data.get("SPY", {}).get("trailing_pe")
   erp = (
-      round((100.0 / sp_pe) - y10, 2)
-      if (sp_pe and sp_pe > 0 and y10 is not None)
+      round((100.0 / float(sp_pe)) - float(y10), 2)
+      if (sp_pe and float(sp_pe) > 0 and y10 is not None)
       else None
   )
 
-  # 計算等權 vs 市值加權差 (RSP vs SPY 1年表現差)
   rsp_chg = market_data.get("RSP", {}).get("change_pct")
   spy_chg = market_data.get("SPY", {}).get("change_pct")
   rsp_vs_spy_1d = (
-      round(rsp_chg - spy_chg, 2)
+      round(float(rsp_chg) - float(spy_chg), 2)
       if (rsp_chg is not None and spy_chg is not None)
       else None
   )
@@ -231,7 +309,6 @@ def main():
           "implied_path_bp": implied_path_bp,
           "erp": erp,
           "rsp_vs_spy_1d": rsp_vs_spy_1d,
-          # 席勒 CAPE、巴菲特指標、52週新高/新低家數與 ETF 資金流若無免費即時 API，可在此填入最新基準值或由後續爬蟲擴充
           "shiller_cape": 35.7,
           "buffett_indicator": 234.0,
           "new_highs_52w": 83,
