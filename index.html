@@ -256,8 +256,8 @@
     const EXPLANATIONS = {
       vix: "CBOE VIX 恐慌指數：由標普 500 近月與次月期權隱含波動率加權計算，反映未來 30 天年化波動率預期。",
       cnn: "CNN 恐懼與貪婪指數：由市場動量、股價強度、市場廣度、看跌看漲期權比、垃圾債需求、波動率與避險需求 7 項指標合成（0=極度恐懼，100=極度貪婪）。",
-      sp_val: "標普 500 估值與 EPS：包含靜態 PE、Forward PE（未來 12 個月預期本益比）及市場隱含/財報 EPS。",
-      ndx_val: "納斯達克 100 估值與 EPS：涵蓋納指 100 靜態 PE、Forward PE 與 EPS 預期，衡量成長股獲利支撐度。",
+      sp_val: "標普 500 估值與 EPS：包含靜態 PE、Forward PE（未來 12 個月預期本益比）及市場隱含/財報 EPS（缺值時自動以 SPY 補充）。",
+      ndx_val: "納斯達克 100 估值與 EPS：涵蓋納指 100 靜態 PE、Forward PE 與 EPS 預期（缺值時自動以 QQQ 補充）。",
       dji_val: "道瓊工業指數估值：反映傳統藍籌股整體本益比水位。",
       cape_buffett: "席勒市盈率（Shiller CAPE）與巴菲特指標：經通膨調整的 10 年週期本益比，以及股市總市值相對 GDP 的整體泡沫水位。",
       tips: "10 年期 TIPS 實質利率（FRED: DFII10）：扣除通膨預期後的真實無風險利率，直接影響科技股估值倍數與黃金（GLD）持有成本。",
@@ -335,7 +335,6 @@
       const sym = input.value.trim().toUpperCase();
       if (!sym) return;
 
-      // 1. 優先從已載入的 watchlist 或 market 中查找
       const d = window.__latestData;
       if (d) {
         const inWatch = (d.watchlist || []).find(x => x.symbol.toUpperCase() === sym);
@@ -349,7 +348,6 @@
         }
       }
 
-      // 2. 若不在預設清單，透過公開代理抓取 Yahoo Finance 即時報價與估值摘要
       wrap.innerHTML = `<div class="card highlight"><div class="sub">正在即時查詢 ${sym} 報價與估值數據...</div></div>`;
       try {
         const targetUrl = `https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=price,summaryDetail,defaultKeyStatistics`;
@@ -414,8 +412,10 @@
           : "中性 / 平穩";
       document.getElementById("pillVal").textContent =
         d.shiller_cape >= 35 ? "偏高（注意估值）" : "合理區間";
+
+      const tipsNum = f.tips_10y && typeof f.tips_10y.value === "number" ? f.tips_10y.value : null;
       document.getElementById("pillLiq").textContent =
-        f.tips_10y && f.tips_10y.value > 1.8 ? "實質利率偏高" : "中性觀察";
+        tipsNum !== null ? (tipsNum > 1.8 ? "實質利率偏高" : "中性觀察") : "中性觀察";
 
       // 一、恐慌與情緒
       let cnnSub = cnn ? `情緒評級：${cnn.rating}` : "暫無即時情緒明細";
@@ -451,35 +451,41 @@
         makeCard({
           id: "sp_val",
           title: "標普 500 估值與 EPS",
-          value: `PE ${gspc.trailing_pe ?? "--"}x`,
-          sub: `Forward PE：<strong>${gspc.forward_pe ?? "--"}x</strong><br>EPS：TTM ${gspc.trailing_eps ?? "--"} / Fwd ${gspc.forward_eps ?? "--"}`
+          value: gspc.trailing_pe !== null && gspc.trailing_pe !== undefined ? `PE ${gspc.trailing_pe}x` : "--",
+          sub: `Forward PE：<strong>${gspc.forward_pe !== null && gspc.forward_pe !== undefined ? gspc.forward_pe + "x" : "--"}</strong><br>EPS：TTM ${gspc.trailing_eps ?? "--"} / Fwd ${gspc.forward_eps ?? "--"}`
         }),
         makeCard({
           id: "ndx_val",
           title: "納斯達克 100 估值與 EPS",
-          value: `PE ${ndx.trailing_pe ?? "--"}x`,
-          sub: `Forward PE：<strong>${ndx.forward_pe ?? "--"}x</strong><br>EPS：TTM ${ndx.trailing_eps ?? "--"} / Fwd ${ndx.forward_eps ?? "--"}`
+          value: ndx.trailing_pe !== null && ndx.trailing_pe !== undefined ? `PE ${ndx.trailing_pe}x` : "--",
+          sub: `Forward PE：<strong>${ndx.forward_pe !== null && ndx.forward_pe !== undefined ? ndx.forward_pe + "x" : "--"}</strong><br>EPS：TTM ${ndx.trailing_eps ?? "--"} / Fwd ${ndx.forward_eps ?? "--"}`
         }),
         makeCard({
           id: "dji_val",
           title: "道瓊工業指數 PE",
-          value: `${dji.trailing_pe ?? "--"}x`,
+          value: dji.trailing_pe !== null && dji.trailing_pe !== undefined ? `${dji.trailing_pe}x` : "--",
           sub: `指數點位：${dji.price ?? "--"}（${fmtChange(dji.change_pct)}）`
         }),
         makeCard({
           id: "cape_buffett",
           title: "席勒 CAPE 與巴菲特指標",
           value: `${d.shiller_cape ?? "--"}x`,
-          sub: `巴菲特指標：<strong>${d.buffett_indicator ?? "--"}%</strong>｜股債利差 ERP：<strong>${d.erp ?? "--"}%</strong>`
+          sub: `巴菲特指標：<strong>${d.buffett_indicator ?? "--"}%</strong>｜股債利差 ERP：<strong>${d.erp !== null && d.erp !== undefined ? d.erp + "%" : "--"}</strong>`
         })
       ].join("");
 
       // 三、宏觀利率、TIPS、黃金與資金面
       const gld = m["GLD"] || {};
-      const tips = f.tips_10y ? `${f.tips_10y.value.toFixed(2)}%` : "--";
-      const y10Val = f.ust_10y ? f.ust_10y.value.toFixed(2) : (m["^TNX"]?.price ?? "--");
-      const y2Val = f.ust_2y ? f.ust_2y.value.toFixed(2) : "--";
-      const hyVal = f.hy_spread ? `${f.hy_spread.value.toFixed(2)}%` : "--";
+      const tips = tipsNum !== null ? `${tipsNum.toFixed(2)}%` : "--";
+      const y10Val = (f.ust_10y && typeof f.ust_10y.value === "number")
+        ? f.ust_10y.value.toFixed(2)
+        : (m["^TNX"]?.price ?? "--");
+      const y2Val = (f.ust_2y && typeof f.ust_2y.value === "number")
+        ? f.ust_2y.value.toFixed(2)
+        : "--";
+      const hyVal = (f.hy_spread && typeof f.hy_spread.value === "number")
+        ? `${f.hy_spread.value.toFixed(2)}%`
+        : "--";
       const dxy = m["DX-Y.NYB"] || {};
 
       document.getElementById("macroGrid").innerHTML = [
@@ -498,7 +504,7 @@
         makeCard({
           id: "fed_path",
           title: "聯邦基金利率與隱含路徑",
-          value: f.fed_funds ? `${f.fed_funds.value.toFixed(2)}%` : "--",
+          value: (f.fed_funds && typeof f.fed_funds.value === "number") ? `${f.fed_funds.value.toFixed(2)}%` : "--",
           sub: `1M-1Y 隱含利差：<strong>${d.implied_path_bp ?? "--"} bp</strong>`
         }),
         makeCard({
@@ -521,8 +527,14 @@
         })
       ].join("");
 
-      // 四、自選個股 / ETF
-      const wl = data.watchlist || [];
+      // 四、自選個股 / ETF（去重渲染）
+      const seen = new Set();
+      const wl = (data.watchlist || []).filter(item => {
+        const k = (item.symbol || "").toUpperCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
       document.getElementById("watchlistGrid").innerHTML = wl.map(item => renderStockCard(item, false)).join("");
     }
 
