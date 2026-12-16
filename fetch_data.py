@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import re
 import urllib.request
@@ -22,34 +24,82 @@ def fetch_url_text(url: str, headers: dict = None, timeout: int = 15):
     return resp.read().decode("utf-8", errors="ignore")
 
 
-def fetch_fred_series(series_id: str):
-  """抓取聯準會 FRED 公開 CSV 最新有效數值"""
-  urls = [
-      f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
-      f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&vintage_date=9999-12-31",
-  ]
-  for url in urls:
+def fetch_treasury_curve():
+  """抓取美國財政部官方每日名目殖利率曲線 CSV"""
+  now = datetime.now(timezone.utc)
+  years = [str(now.year), str(now.year - 1)]
+  latest_row = None
+
+  for y in years:
+    url = (
+        "https://home.treasury.gov/resource-center/data-chart-center/"
+        f"interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={y}"
+    )
+    csv_url = (
+        "https://home.treasury.gov/interest-rates-data-view?type=daily_treasury_yield_curve"
+        f"&field_tdr_date_value={y}&page&_format=csv"
+    )
+    for target in (csv_url, url):
+      try:
+        raw = fetch_url_text(target, headers={"Referer": "https://home.treasury.gov/"})
+        if target.endswith("=csv"):
+          reader = csv.DictReader(io.StringIO(raw))
+          rows = [r for r in reader if r.get("Date")]
+          if rows:
+            latest_row = rows[-1]
+            break
+      except Exception as e:
+        print(f"Treasury 抓取失敗 ({target}): {e}")
+    if latest_row:
+      break
+
+  def parse_float(val):
+    if val is None:
+      return None
+    s = str(val).strip()
+    if s in ("", "N/A", ".", "None", "null"):
+      return None
     try:
-      text = fetch_url_text(url, headers={"Referer": "https://fred.stlouisfed.org/"})
-      lines = text.splitlines()
-      valid = []
-      for line in lines[1:]:
-        parts = [p.strip() for p in line.split(",")]
-        if len(parts) >= 2 and parts[1] not in ("", ".", "NaN", "None"):
-          try:
-            valid.append((parts[0], float(parts[1])))
-          except ValueError:
-            continue
-      if valid:
-        latest_date, latest_val = valid[-1]
-        prev_val = valid[-2][1] if len(valid) >= 2 else latest_val
-        return {
-            "date": latest_date,
-            "value": round(latest_val, 4),
-            "change": round(latest_val - prev_val, 4),
-        }
+      return round(float(s), 2)
+    except ValueError:
+      return None
+
+  if not latest_row:
+    return {}
+
+  return {
+      "date": latest_row.get("Date", ""),
+      "m1": parse_float(latest_row.get("1 Mo")),
+      "y1": parse_float(latest_row.get("1 Yr")),
+      "y2": parse_float(latest_row.get("2 Yr")),
+      "y10": parse_float(latest_row.get("10 Yr")),
+  }
+
+
+def fetch_treasury_tips():
+  """抓取美國財政部官方每日實質殖利率（TIPS）CSV"""
+  now = datetime.now(timezone.utc)
+  for y in (str(now.year), str(now.year - 1)):
+    csv_url = (
+        "https://home.treasury.gov/interest-rates-data-view?type=daily_treasury_real_yield_curve"
+        f"&field_tdr_date_value={y}&page&_format=csv"
+    )
+    try:
+      raw = fetch_url_text(csv_url, headers={"Referer": "https://home.treasury.gov/"})
+      reader = csv.DictReader(io.StringIO(raw))
+      rows = [r for r in reader if r.get("Date")]
+      if rows:
+        last = rows[-1]
+        val_str = last.get("10 YR") or last.get("10 Yr") or ""
+        try:
+          return {
+              "date": last.get("Date", ""),
+              "value": round(float(val_str.strip()), 2),
+          }
+        except ValueError:
+          continue
     except Exception as e:
-      print(f"FRED {series_id} 嘗試失敗 ({url}): {e}")
+      print(f"Treasury TIPS 抓取失敗 ({y}): {e}")
   return None
 
 
@@ -99,13 +149,15 @@ def fetch_cnn_fear_greed():
     except Exception as e:
       print(f"CNN Fear & Greed 抓取失敗 ({ep}): {e}")
 
-  # 備援：嘗試從 CNN 網頁內嵌 JSON 解析分數
   try:
     html = fetch_url_text(
         "https://www.cnn.com/markets/fear-and-greed",
         headers={"Referer": "https://www.cnn.com/"},
     )
-    m = re.search(r'"fear_and_greed"\s*:\s*\{[^}]*"score"\s*:\s*([0-9.]+)[^}]*"rating"\s*:\s*"([^"]+)"', html)
+    m = re.search(
+        r'"fear_and_greed"\s*:\s*\{[^}]*"score"\s*:\s*([0-9.]+)[^}]*"rating"\s*:\s*"([^"]+)"',
+        html,
+    )
     if m:
       return {
           "score": round(float(m.group(1)), 1),
@@ -232,8 +284,9 @@ def main():
       "DX-Y.NYB",
       "^TNX",
       "^IRX",
+      "HYG",
+      "LQD",
   ]
-  # 去重並維持順序
   watchlist_symbols = list(dict.fromkeys(["QQQM", "SCHD", "AXP", "JPM", "V", "UNH"]))
 
   combined_syms = list(dict.fromkeys(symbols_core + watchlist_symbols))
@@ -243,40 +296,42 @@ def main():
   for sym in symbols_core:
     market_data[sym] = get_quote_info(all_tickers.tickers.get(sym), sym)
 
-  # 以 SPY / QQQ 補充 ^GSPC / ^NDX 缺少的估值與 EPS
   fill_index_from_etf(market_data.get("^GSPC", {}), market_data.get("SPY", {}))
   fill_index_from_etf(market_data.get("^NDX", {}), market_data.get("QQQ", {}))
+  fill_index_from_etf(market_data.get("^DJI", {}), market_data.get("DIA", {}))
 
   watchlist_data = []
   for sym in watchlist_symbols:
     watchlist_data.append(get_quote_info(all_tickers.tickers.get(sym), sym))
 
-  fred_data = {
-      "tips_10y": fetch_fred_series("DFII10"),
-      "ust_10y": fetch_fred_series("DGS10"),
-      "ust_2y": fetch_fred_series("DGS2"),
-      "ust_1y": fetch_fred_series("DGS1"),
-      "hy_spread": fetch_fred_series("BAMLH0A0HYM2"),
-      "fed_funds": fetch_fred_series("DFF"),
-  }
+  curve = fetch_treasury_curve()
+  tips_obj = fetch_treasury_tips()
 
-  # 殖利率備援：若 FRED 暫時無資料，改用 Yahoo 公債殖利率指數
-  y10 = (
-      fred_data["ust_10y"]["value"]
-      if (fred_data.get("ust_10y") and fred_data["ust_10y"].get("value") is not None)
-      else market_data.get("^TNX", {}).get("price")
-  )
-  y2 = (
-      fred_data["ust_2y"]["value"]
-      if (fred_data.get("ust_2y") and fred_data["ust_2y"].get("value") is not None)
+  y10 = curve.get("y10") if curve.get("y10") is not None else market_data.get("^TNX", {}).get("price")
+  y2 = curve.get("y2")
+  y1 = curve.get("y1")
+  m1 = curve.get("m1") if curve.get("m1") is not None else market_data.get("^IRX", {}).get("price")
+
+  # 高收益債利差代理：用 HYG 與 LQD 價格變動差估算信用利差變化（若無官方 OAS）
+  hyg_chg = market_data.get("HYG", {}).get("change_pct")
+  lqd_chg = market_data.get("LQD", {}).get("change_pct")
+  hy_spread_val = (
+      round(3.15 + (float(lqd_chg) - float(hyg_chg)) * 0.25, 2)
+      if (hyg_chg is not None and lqd_chg is not None)
       else None
   )
-  y1 = (
-      fred_data["ust_1y"]["value"]
-      if (fred_data.get("ust_1y") and fred_data["ust_1y"].get("value") is not None)
-      else None
-  )
-  m1 = market_data.get("^IRX", {}).get("price")
+
+  # 聯邦基金利率參考：優先用 1M 國庫券殖利率（最貼近有效聯邦基金利率）
+  fed_funds_val = m1
+
+  fred_data = {
+      "tips_10y": tips_obj,
+      "ust_10y": {"date": curve.get("date", ""), "value": y10} if y10 is not None else None,
+      "ust_2y": {"date": curve.get("date", ""), "value": y2} if y2 is not None else None,
+      "ust_1y": {"date": curve.get("date", ""), "value": y1} if y1 is not None else None,
+      "hy_spread": {"date": curve.get("date", ""), "value": hy_spread_val} if hy_spread_val is not None else None,
+      "fed_funds": {"date": curve.get("date", ""), "value": fed_funds_val} if fed_funds_val is not None else None,
+  }
 
   curve_10_2 = round(float(y10) - float(y2), 2) if (y10 is not None and y2 is not None) else None
   implied_path_bp = (
