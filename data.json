@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-16 23:54:54 UTC",
+  "updated_at_utc": "2026-12-17 00:23:43 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -16,14 +16,14 @@
     "^GSPC": {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 6974.08,
-      "change_pct": 1.17,
+      "price": 6893.46,
+      "change_pct": -1.3,
       "trailing_pe": 21.12,
       "forward_pe": 18.98,
       "trailing_eps": 32.96,
-      "forward_eps": 367.44,
-      "ma200": 7375.43,
-      "above_ma200_pct": -5.44
+      "forward_eps": 363.2,
+      "ma200": 7374.64,
+      "above_ma200_pct": -6.52
     },
     "SPY": {
       "symbol": "SPY",
@@ -64,14 +64,14 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 47916.42,
-      "change_pct": 0.43,
+      "price": 47713.51,
+      "change_pct": -1.62,
       "trailing_pe": 18.58,
       "forward_pe": 18.45,
       "trailing_eps": 25.8,
-      "forward_eps": 2597.1,
-      "ma200": 50819.4,
-      "above_ma200_pct": -5.71
+      "forward_eps": 2586.1,
+      "ma200": 50822.32,
+      "above_ma200_pct": -6.12
     },
     "DIA": {
       "symbol": "DIA",
@@ -208,27 +208,27 @@
   },
   "fred": {
     "tips_10y": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 2.54
     },
     "ust_10y": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 4.89
     },
     "ust_2y": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 4.57
     },
     "ust_1y": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 4.57
     },
     "hy_spread": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 3.05
     },
     "fed_funds": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 4.28
     }
   },
@@ -352,9 +352,9 @@
       "price": 338.88,
       "change_pct": 0.33,
       "trailing_pe": 19.46,
-      "forward_pe": 14.56,
+      "forward_pe": 14.55,
       "trailing_eps": 17.41,
-      "forward_eps": 23.27,
+      "forward_eps": 23.29,
       "ma200": 369.55,
       "above_ma200_pct": -8.3
     }
