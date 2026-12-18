@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-18 11:45:11 UTC",
+  "updated_at_utc": "2026-12-18 12:18:32 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 20.85,
-      "change_pct": 2.31,
+      "price": 20.72,
+      "change_pct": 1.67,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.85,
-      "above_ma200_pct": 10.59
+      "above_ma200_pct": 9.9
     },
     "^GSPC": {
       "symbol": "^GSPC",
