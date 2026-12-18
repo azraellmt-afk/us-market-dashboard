@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-18 21:25:06 UTC",
+  "updated_at_utc": "2026-12-18 21:56:37 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 17.23,
-      "change_pct": -15.46,
+      "price": 17.39,
+      "change_pct": -14.67,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.84,
-      "above_ma200_pct": -8.53
+      "above_ma200_pct": -7.68
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -66,7 +66,7 @@
       "name": "Dow Jones Industrial Average",
       "price": 49574.63,
       "change_pct": 1.23,
-      "trailing_pe": 19.21,
+      "trailing_pe": 19.2,
       "forward_pe": 19.13,
       "trailing_eps": 25.8,
       "forward_eps": 2591.46,
@@ -76,14 +76,14 @@
     "DIA": {
       "symbol": "DIA",
       "name": "State Street SPDR Dow Jones Ind",
-      "price": 495.51,
-      "change_pct": 1.08,
-      "trailing_pe": 19.21,
+      "price": 495.34,
+      "change_pct": 1.04,
+      "trailing_pe": 19.2,
       "forward_pe": null,
       "trailing_eps": 25.8,
       "forward_eps": null,
       "ma200": 505.84,
-      "above_ma200_pct": -2.04
+      "above_ma200_pct": -2.08
     },
     "RSP": {
       "symbol": "RSP",
@@ -100,26 +100,26 @@
     "GLD": {
       "symbol": "GLD",
       "name": "SPDR Gold Shares",
-      "price": 334.08,
-      "change_pct": -1.51,
+      "price": 333.99,
+      "change_pct": -1.53,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 393.46,
-      "above_ma200_pct": -15.09
+      "above_ma200_pct": -15.11
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.42,
-      "change_pct": 0.35,
+      "price": 106.45,
+      "change_pct": 0.38,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.7,
-      "above_ma200_pct": 5.67
+      "above_ma200_pct": 5.71
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -270,7 +270,7 @@
       },
       {
         "label": "垃圾債需求",
-        "score": 13.2,
+        "score": 13.4,
         "rating": "extreme fear"
       },
       {
@@ -301,14 +301,14 @@
     {
       "symbol": "SCHD",
       "name": "Schwab US Dividend Equity ETF",
-      "price": 34.21,
-      "change_pct": 1.54,
-      "trailing_pe": 18.4,
+      "price": 34.19,
+      "change_pct": 1.48,
+      "trailing_pe": 18.39,
       "forward_pe": null,
       "trailing_eps": 1.86,
       "forward_eps": null,
       "ma200": 32.56,
-      "above_ma200_pct": 5.06
+      "above_ma200_pct": 5.0
     },
     {
       "symbol": "AXP",
