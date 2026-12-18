@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-18 02:31:15 UTC",
+  "updated_at_utc": "2026-12-18 03:22:26 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 105.92,
-      "change_pct": -0.66,
+      "price": 105.94,
+      "change_pct": -0.64,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.67,
-      "above_ma200_pct": 5.22
+      "above_ma200_pct": 5.23
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -327,9 +327,9 @@
       "name": "JP Morgan Chase & Co.",
       "price": 300.9,
       "change_pct": 3.04,
-      "trailing_pe": 12.62,
+      "trailing_pe": 12.25,
       "forward_pe": 11.73,
-      "trailing_eps": 23.84,
+      "trailing_eps": 24.57,
       "forward_eps": 25.64,
       "ma200": 323.73,
       "above_ma200_pct": -7.05
@@ -351,9 +351,9 @@
       "name": "UnitedHealth Group Incorporated",
       "price": 349.16,
       "change_pct": 3.03,
-      "trailing_pe": 19.93,
+      "trailing_pe": 19.34,
       "forward_pe": 14.77,
-      "trailing_eps": 17.52,
+      "trailing_eps": 18.05,
       "forward_eps": 23.65,
       "ma200": 369.88,
       "above_ma200_pct": -5.6
