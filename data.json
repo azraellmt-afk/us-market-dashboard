@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-18 01:00:24 UTC",
+  "updated_at_utc": "2026-12-18 01:47:45 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -20,7 +20,7 @@
       "change_pct": 3.19,
       "trailing_pe": 21.82,
       "forward_pe": 19.53,
-      "trailing_eps": 32.96,
+      "trailing_eps": 31.91,
       "forward_eps": 368.49,
       "ma200": 7377.06,
       "above_ma200_pct": -2.45
@@ -28,14 +28,14 @@
     "SPY": {
       "symbol": "SPY",
       "name": "State Street SPDR S&P 500 ETF T",
-      "price": 719.14,
-      "change_pct": 3.3,
+      "price": 696.15,
+      "change_pct": 1.1,
       "trailing_pe": 21.82,
       "forward_pe": null,
-      "trailing_eps": 32.96,
+      "trailing_eps": 31.91,
       "forward_eps": null,
-      "ma200": 733.66,
-      "above_ma200_pct": -1.98
+      "ma200": 733.47,
+      "above_ma200_pct": -5.09
     },
     "^NDX": {
       "symbol": "^NDX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.04,
-      "change_pct": -0.54,
+      "price": 105.93,
+      "change_pct": -0.64,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.67,
-      "above_ma200_pct": 5.34
+      "above_ma200_pct": 5.23
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -236,7 +236,7 @@
     "curve_10_2": 0.32,
     "implied_path_bp": -37.0,
     "erp": -0.39,
-    "rsp_vs_spy_1d": -2.57,
+    "rsp_vs_spy_1d": -0.37,
     "shiller_cape": 35.7,
     "buffett_indicator": 234.0,
     "new_highs_52w": 83,
