@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-18 13:21:31 UTC",
+  "updated_at_utc": "2026-12-18 14:11:30 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 20.78,
-      "change_pct": 1.96,
+      "price": 20.66,
+      "change_pct": 1.37,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.85,
-      "above_ma200_pct": 10.22
+      "above_ma200_pct": 9.58
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,50 +112,50 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.16,
-      "change_pct": 0.11,
+      "price": 106.28,
+      "change_pct": 0.22,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.7,
-      "above_ma200_pct": 5.42
+      "above_ma200_pct": 5.54
     },
     "^TNX": {
       "symbol": "^TNX",
       "name": "10-Year Bond",
-      "price": 4.97,
-      "change_pct": 1.55,
-      "trailing_pe": null,
-      "forward_pe": null,
-      "trailing_eps": null,
-      "forward_eps": null,
-      "ma200": 4.68,
-      "above_ma200_pct": 6.19
-    },
-    "^FVX": {
-      "symbol": "^FVX",
-      "name": "Treasury Yield 5 Years",
-      "price": 4.8,
-      "change_pct": 1.69,
-      "trailing_pe": null,
-      "forward_pe": null,
-      "trailing_eps": null,
-      "forward_eps": null,
-      "ma200": 4.41,
-      "above_ma200_pct": 8.89
-    },
-    "^IRX": {
-      "symbol": "^IRX",
-      "name": "13 WEEK TREASURY BILL",
-      "price": 4.28,
+      "price": 4.98,
       "change_pct": 0.12,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 3.8,
-      "above_ma200_pct": 12.55
+      "ma200": 4.69,
+      "above_ma200_pct": 6.23
+    },
+    "^FVX": {
+      "symbol": "^FVX",
+      "name": "Treasury Yield 5 Years",
+      "price": 4.81,
+      "change_pct": 0.17,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
+      "ma200": 4.42,
+      "above_ma200_pct": 8.94
+    },
+    "^IRX": {
+      "symbol": "^IRX",
+      "name": "13 WEEK TREASURY BILL",
+      "price": 4.28,
+      "change_pct": 0.05,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
+      "ma200": 3.81,
+      "above_ma200_pct": 12.5
     },
     "TIP": {
       "symbol": "TIP",
@@ -209,19 +209,19 @@
   "fred": {
     "tips_10y": {
       "date": "2026-12-18",
-      "value": 2.6
+      "value": 2.61
     },
     "ust_10y": {
       "date": "2026-12-18",
-      "value": 4.97
+      "value": 4.98
     },
     "ust_2y": {
       "date": "2026-12-18",
-      "value": 4.65
+      "value": 4.66
     },
     "ust_1y": {
       "date": "2026-12-18",
-      "value": 4.65
+      "value": 4.66
     },
     "hy_spread": {
       "date": "2026-12-18",
@@ -234,8 +234,8 @@
   },
   "derived": {
     "curve_10_2": 0.32,
-    "implied_path_bp": -37.0,
-    "erp": -0.39,
+    "implied_path_bp": -38.0,
+    "erp": -0.4,
     "rsp_vs_spy_1d": -1.57,
     "shiller_cape": 35.7,
     "buffett_indicator": 234.0,
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 34.6,
+    "score": 33.5,
     "rating": "fear",
     "components": [
       {
@@ -265,7 +265,7 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 34.4,
+        "score": 26.6,
         "rating": "fear"
       },
       {
