@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-19 04:04:04 UTC",
+  "updated_at_utc": "2026-12-19 04:44:59 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -64,12 +64,12 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 49574.63,
+      "price": 49574.6,
       "change_pct": 1.23,
       "trailing_pe": 19.2,
       "forward_pe": 19.14,
       "trailing_eps": 25.8,
-      "forward_eps": 2590.11,
+      "forward_eps": 2590.1,
       "ma200": 50828.67,
       "above_ma200_pct": -2.47
     },
