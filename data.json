@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20 23:59:57 UTC",
+  "updated_at_utc": "2026-12-21 00:57:38 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.33,
-      "change_pct": 0.04,
+      "price": 106.25,
+      "change_pct": -0.04,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.74,
-      "above_ma200_pct": 5.55
+      "above_ma200_pct": 5.47
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -208,27 +208,27 @@
   },
   "fred": {
     "tips_10y": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 2.77
     },
     "ust_10y": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 4.98
     },
     "ust_2y": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 4.67
     },
     "ust_1y": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 4.67
     },
     "hy_spread": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 3.13
     },
     "fed_funds": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "value": 4.29
     }
   },
