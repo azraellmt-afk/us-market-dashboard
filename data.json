@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-21 06:35:22 UTC",
+  "updated_at_utc": "2026-12-21 07:59:34 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.33,
-      "change_pct": 0.04,
+      "price": 106.32,
+      "change_pct": 0.02,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.74,
-      "above_ma200_pct": 5.55
+      "above_ma200_pct": 5.53
     },
     "^TNX": {
       "symbol": "^TNX",
