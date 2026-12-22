@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-22 22:30:23 UTC",
+  "updated_at_utc": "2026-12-22 23:02:18 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -43,9 +43,9 @@
       "price": 27528.26,
       "change_pct": -1.33,
       "trailing_pe": 25.13,
-      "forward_pe": 37.61,
+      "forward_pe": 37.7,
       "trailing_eps": 26.62,
-      "forward_eps": 731.94,
+      "forward_eps": 730.19,
       "ma200": 28268.95,
       "above_ma200_pct": -2.62
     },
@@ -67,9 +67,9 @@
       "price": 49781.23,
       "change_pct": -0.04,
       "trailing_pe": 19.27,
-      "forward_pe": 19.31,
+      "forward_pe": 19.3,
       "trailing_eps": 25.8,
-      "forward_eps": 2578.0,
+      "forward_eps": 2579.34,
       "ma200": 50850.36,
       "above_ma200_pct": -2.1
     },
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.13,
-      "change_pct": -0.02,
+      "price": 106.12,
+      "change_pct": -0.03,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.77,
-      "above_ma200_pct": 5.32
+      "above_ma200_pct": 5.31
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -162,9 +162,9 @@
       "name": "iShares TIPS Bond ETF",
       "price": 104.19,
       "change_pct": 0.11,
-      "trailing_pe": 11.71,
+      "trailing_pe": null,
       "forward_pe": null,
-      "trailing_eps": 8.9,
+      "trailing_eps": null,
       "forward_eps": null,
       "ma200": 105.72,
       "above_ma200_pct": -1.44
@@ -186,10 +186,10 @@
       "name": "iShares iBoxx $ High Yield Corp",
       "price": 76.12,
       "change_pct": -0.05,
-      "trailing_pe": 10.47,
-      "forward_pe": 1268.67,
-      "trailing_eps": 7.27,
-      "forward_eps": 0.06,
+      "trailing_pe": null,
+      "forward_pe": null,
+      "trailing_eps": null,
+      "forward_eps": null,
       "ma200": 76.59,
       "above_ma200_pct": -0.61
     },
@@ -198,9 +198,9 @@
       "name": "iShares iBoxx $ Investment Grad",
       "price": 102.92,
       "change_pct": -0.05,
-      "trailing_pe": 31.12,
+      "trailing_pe": null,
       "forward_pe": null,
-      "trailing_eps": 3.31,
+      "trailing_eps": null,
       "forward_eps": null,
       "ma200": 103.96,
       "above_ma200_pct": -1.0
@@ -291,9 +291,9 @@
       "name": "Invesco NASDAQ 100 ETF",
       "price": 275.61,
       "change_pct": -1.29,
-      "trailing_pe": 25.18,
+      "trailing_pe": 27.57,
       "forward_pe": null,
-      "trailing_eps": 10.95,
+      "trailing_eps": 10.0,
       "forward_eps": null,
       "ma200": 282.4,
       "above_ma200_pct": -2.4
@@ -303,9 +303,9 @@
       "name": "Schwab US Dividend Equity ETF",
       "price": 34.34,
       "change_pct": 0.44,
-      "trailing_pe": 18.52,
+      "trailing_pe": 18.47,
       "forward_pe": null,
-      "trailing_eps": 1.85,
+      "trailing_eps": 1.86,
       "forward_eps": null,
       "ma200": 32.6,
       "above_ma200_pct": 5.32
@@ -339,10 +339,10 @@
       "name": "Visa Inc.",
       "price": 438.72,
       "change_pct": 1.39,
-      "trailing_pe": 35.61,
-      "forward_pe": 25.61,
-      "trailing_eps": 12.32,
-      "forward_eps": 17.13,
+      "trailing_pe": 35.24,
+      "forward_pe": 25.58,
+      "trailing_eps": 12.45,
+      "forward_eps": 17.15,
       "ma200": 359.53,
       "above_ma200_pct": 22.03
     },
