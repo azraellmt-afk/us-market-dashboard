@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-22 23:42:05 UTC",
+  "updated_at_utc": "2026-12-23 00:11:20 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -16,14 +16,14 @@
     "^GSPC": {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7318.07,
-      "change_pct": -0.42,
+      "price": 7349.16,
+      "change_pct": 0.66,
       "trailing_pe": 22.11,
       "forward_pe": 20.15,
       "trailing_eps": 32.96,
-      "forward_eps": 363.18,
-      "ma200": 7385.07,
-      "above_ma200_pct": -0.91
+      "forward_eps": 364.72,
+      "ma200": 7382.46,
+      "above_ma200_pct": -0.45
     },
     "SPY": {
       "symbol": "SPY",
@@ -64,14 +64,14 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 49781.23,
-      "change_pct": -0.04,
+      "price": 49799.83,
+      "change_pct": 0.45,
       "trailing_pe": 19.27,
       "forward_pe": 19.31,
       "trailing_eps": 25.8,
-      "forward_eps": 2578.0,
-      "ma200": 50850.36,
-      "above_ma200_pct": -2.1
+      "forward_eps": 2578.97,
+      "ma200": 50840.16,
+      "above_ma200_pct": -2.05
     },
     "DIA": {
       "symbol": "DIA",
@@ -208,27 +208,27 @@
   },
   "fred": {
     "tips_10y": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 2.7
     },
     "ust_10y": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 5.01
     },
     "ust_2y": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 4.7
     },
     "ust_1y": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 4.7
     },
     "hy_spread": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 3.15
     },
     "fed_funds": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "value": 4.33
     }
   },
