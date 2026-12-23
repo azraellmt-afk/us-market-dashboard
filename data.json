@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-23 21:25:27 UTC",
+  "updated_at_utc": "2026-12-23 21:59:48 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.7,
-      "change_pct": -7.65,
+      "price": 15.68,
+      "change_pct": -7.76,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.74,
-      "above_ma200_pct": -16.23
+      "above_ma200_pct": -16.34
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -100,14 +100,14 @@
     "GLD": {
       "symbol": "GLD",
       "name": "SPDR Gold Shares",
-      "price": 331.36,
-      "change_pct": 0.02,
+      "price": 331.31,
+      "change_pct": 0.01,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 392.04,
-      "above_ma200_pct": -15.48
+      "above_ma200_pct": -15.49
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
@@ -270,7 +270,7 @@
       },
       {
         "label": "垃圾債需求",
-        "score": 11.8,
+        "score": 12.2,
         "rating": "extreme fear"
       },
       {
