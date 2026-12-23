@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-23 01:07:38 UTC",
+  "updated_at_utc": "2026-12-23 02:05:19 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -64,14 +64,14 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 49799.83,
-      "change_pct": 0.45,
+      "price": 49781.23,
+      "change_pct": -0.04,
       "trailing_pe": 19.27,
       "forward_pe": 19.3,
       "trailing_eps": 25.81,
-      "forward_eps": 2580.3,
-      "ma200": 50840.16,
-      "above_ma200_pct": -2.05
+      "forward_eps": 2579.34,
+      "ma200": 50850.36,
+      "above_ma200_pct": -2.1
     },
     "DIA": {
       "symbol": "DIA",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.12,
-      "change_pct": -0.04,
+      "price": 106.17,
+      "change_pct": 0.01,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.77,
-      "above_ma200_pct": 5.31
+      "above_ma200_pct": 5.36
     },
     "^TNX": {
       "symbol": "^TNX",
