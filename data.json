@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-24 12:22:14 UTC",
+  "updated_at_utc": "2026-12-24 13:28:49 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.61,
-      "change_pct": -0.45,
+      "price": 15.56,
+      "change_pct": -0.77,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.65,
-      "above_ma200_pct": -16.32
+      "above_ma200_pct": -16.58
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.24,
-      "change_pct": -0.12,
+      "price": 106.19,
+      "change_pct": -0.17,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.85,
-      "above_ma200_pct": 5.35
+      "above_ma200_pct": 5.3
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 48.7,
+    "score": 52.9,
     "rating": "neutral",
     "components": [
       {
@@ -265,8 +265,8 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 70.6,
-        "rating": "greed"
+        "score": 99.8,
+        "rating": "extreme greed"
       },
       {
         "label": "垃圾債需求",
