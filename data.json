@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-24 03:58:34 UTC",
+  "updated_at_utc": "2026-12-24 04:43:20 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -64,7 +64,7 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 50106.46,
+      "price": 50106.5,
       "change_pct": 0.65,
       "trailing_pe": 19.39,
       "forward_pe": 19.41,
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.22,
-      "change_pct": 0.11,
+      "price": 106.21,
+      "change_pct": 0.1,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.81,
-      "above_ma200_pct": 5.37
+      "above_ma200_pct": 5.36
     },
     "^TNX": {
       "symbol": "^TNX",
