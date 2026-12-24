@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-24 11:38:01 UTC",
+  "updated_at_utc": "2026-12-24 12:22:14 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.57,
-      "change_pct": -0.7,
+      "price": 15.61,
+      "change_pct": -0.45,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.65,
-      "above_ma200_pct": -16.53
+      "above_ma200_pct": -16.32
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.28,
-      "change_pct": -0.09,
+      "price": 106.24,
+      "change_pct": -0.12,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.85,
-      "above_ma200_pct": 5.38
+      "above_ma200_pct": 5.35
     },
     "^TNX": {
       "symbol": "^TNX",
