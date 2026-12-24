@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-24 06:17:10 UTC",
+  "updated_at_utc": "2026-12-24 07:38:40 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.22,
-      "change_pct": -0.14,
+      "price": 106.25,
+      "change_pct": -0.12,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.85,
-      "above_ma200_pct": 5.33
+      "above_ma200_pct": 5.36
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -289,14 +289,14 @@
     {
       "symbol": "QQQM",
       "name": "Invesco NASDAQ 100 ETF",
-      "price": 275.61,
-      "change_pct": -1.29,
+      "price": 278.89,
+      "change_pct": 1.19,
       "trailing_pe": 25.47,
       "forward_pe": null,
-      "trailing_eps": 10.82,
+      "trailing_eps": 10.95,
       "forward_eps": null,
-      "ma200": 282.4,
-      "above_ma200_pct": -2.4
+      "ma200": 282.55,
+      "above_ma200_pct": -1.29
     },
     {
       "symbol": "SCHD",
