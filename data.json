@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-24 18:52:47 UTC",
+  "updated_at_utc": "2026-12-24 19:32:40 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -125,37 +125,37 @@
       "symbol": "^TNX",
       "name": "10-Year Bond",
       "price": 5.03,
-      "change_pct": 0.0,
+      "change_pct": 0.04,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.7,
-      "above_ma200_pct": 6.92
+      "above_ma200_pct": 6.96
     },
     "^FVX": {
       "symbol": "^FVX",
       "name": "Treasury Yield 5 Years",
       "price": 4.86,
-      "change_pct": -0.14,
+      "change_pct": -0.1,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.44,
-      "above_ma200_pct": 9.49
+      "above_ma200_pct": 9.54
     },
     "^IRX": {
       "symbol": "^IRX",
       "name": "13 WEEK TREASURY BILL",
-      "price": 4.33,
-      "change_pct": -0.12,
+      "price": 4.34,
+      "change_pct": 0.0,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 3.82,
-      "above_ma200_pct": 13.32
+      "above_ma200_pct": 13.45
     },
     "TIP": {
       "symbol": "TIP",
@@ -229,12 +229,12 @@
     },
     "fed_funds": {
       "date": "2026-12-24",
-      "value": 4.33
+      "value": 4.34
     }
   },
   "derived": {
     "curve_10_2": 0.32,
-    "implied_path_bp": -38.0,
+    "implied_path_bp": -37.0,
     "erp": -0.58,
     "rsp_vs_spy_1d": 0.04,
     "shiller_cape": 35.7,
