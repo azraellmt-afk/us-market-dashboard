@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-24 13:28:49 UTC",
+  "updated_at_utc": "2026-12-24 14:18:46 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.56,
-      "change_pct": -0.77,
+      "price": 15.44,
+      "change_pct": -1.53,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.65,
-      "above_ma200_pct": -16.58
+      "above_ma200_pct": -17.23
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,50 +112,50 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.19,
-      "change_pct": -0.17,
+      "price": 106.14,
+      "change_pct": -0.22,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.85,
-      "above_ma200_pct": 5.3
+      "above_ma200_pct": 5.25
     },
     "^TNX": {
       "symbol": "^TNX",
       "name": "10-Year Bond",
       "price": 5.03,
-      "change_pct": 0.34,
+      "change_pct": 0.08,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.7,
-      "above_ma200_pct": 7.01
+      "above_ma200_pct": 7.0
     },
     "^FVX": {
       "symbol": "^FVX",
       "name": "Treasury Yield 5 Years",
       "price": 4.87,
-      "change_pct": 0.33,
+      "change_pct": 0.04,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.44,
-      "above_ma200_pct": 9.78
+      "above_ma200_pct": 9.69
     },
     "^IRX": {
       "symbol": "^IRX",
       "name": "13 WEEK TREASURY BILL",
-      "price": 4.34,
-      "change_pct": 0.12,
+      "price": 4.33,
+      "change_pct": -0.12,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 3.82,
-      "above_ma200_pct": 13.56
+      "above_ma200_pct": 13.32
     },
     "TIP": {
       "symbol": "TIP",
@@ -229,12 +229,12 @@
     },
     "fed_funds": {
       "date": "2026-12-24",
-      "value": 4.34
+      "value": 4.33
     }
   },
   "derived": {
     "curve_10_2": 0.31,
-    "implied_path_bp": -38.0,
+    "implied_path_bp": -39.0,
     "erp": -0.54,
     "rsp_vs_spy_1d": -0.07,
     "shiller_cape": 35.7,
