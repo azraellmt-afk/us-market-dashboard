@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-25 15:46:55 UTC",
+  "updated_at_utc": "2026-12-25 16:29:33 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -43,9 +43,9 @@
       "price": 28003.51,
       "change_pct": 0.5,
       "trailing_pe": 25.57,
-      "forward_pe": 37.98,
+      "forward_pe": 37.97,
       "trailing_eps": 26.62,
-      "forward_eps": 737.32,
+      "forward_eps": 737.52,
       "ma200": 28298.68,
       "above_ma200_pct": -1.04
     },
