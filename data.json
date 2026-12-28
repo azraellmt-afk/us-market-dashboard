@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-28 12:27:53 UTC",
+  "updated_at_utc": "2026-12-28 13:37:07 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 17.28,
-      "change_pct": 16.6,
+      "price": 17.07,
+      "change_pct": 15.18,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.62,
-      "above_ma200_pct": -7.22
+      "above_ma200_pct": -8.34
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.46,
-      "change_pct": 0.37,
+      "price": 106.34,
+      "change_pct": 0.27,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.88,
-      "above_ma200_pct": 5.53
+      "above_ma200_pct": 5.42
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -130,32 +130,32 @@
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 4.7,
-      "above_ma200_pct": 6.92
+      "ma200": 4.71,
+      "above_ma200_pct": 6.83
     },
     "^FVX": {
       "symbol": "^FVX",
       "name": "Treasury Yield 5 Years",
       "price": 4.86,
-      "change_pct": -0.14,
+      "change_pct": -0.1,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 4.44,
-      "above_ma200_pct": 9.49
+      "ma200": 4.45,
+      "above_ma200_pct": 9.26
     },
     "^IRX": {
       "symbol": "^IRX",
       "name": "13 WEEK TREASURY BILL",
-      "price": 4.33,
-      "change_pct": -0.12,
+      "price": 4.32,
+      "change_pct": -0.18,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 3.82,
-      "above_ma200_pct": 13.32
+      "above_ma200_pct": 13.01
     },
     "TIP": {
       "symbol": "TIP",
@@ -229,12 +229,12 @@
     },
     "fed_funds": {
       "date": "2026-12-28",
-      "value": 4.33
+      "value": 4.32
     }
   },
   "derived": {
     "curve_10_2": 0.32,
-    "implied_path_bp": -38.0,
+    "implied_path_bp": -39.0,
     "erp": -0.58,
     "rsp_vs_spy_1d": 0.04,
     "shiller_cape": 35.7,
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 54.3,
+    "score": 50.1,
     "rating": "neutral",
     "components": [
       {
@@ -265,8 +265,8 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 98.0,
-        "rating": "extreme greed"
+        "score": 68.8,
+        "rating": "greed"
       },
       {
         "label": "垃圾債需求",
