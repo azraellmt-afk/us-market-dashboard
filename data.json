@@ -1,209 +1,209 @@
 {
-  "updated_at_utc": "2026-12-29 13:52:02 UTC",
+  "updated_at_utc": "2026-12-29 14:35:10 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.8,
-      "change_pct": 2.4,
+      "price": 15.68,
+      "change_pct": 1.62,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.57,
-      "above_ma200_pct": -14.91
+      "above_ma200_pct": -15.55
     },
     "^GSPC": {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7418.97,
-      "change_pct": -0.16,
-      "trailing_pe": 22.41,
-      "forward_pe": 20.36,
+      "price": 7413.26,
+      "change_pct": -0.08,
+      "trailing_pe": 22.39,
+      "forward_pe": 20.34,
       "trailing_eps": 32.96,
-      "forward_eps": 364.39,
-      "ma200": 7395.06,
-      "above_ma200_pct": 0.32
+      "forward_eps": 364.47,
+      "ma200": 7398.97,
+      "above_ma200_pct": 0.19
     },
     "SPY": {
       "symbol": "SPY",
       "name": "State Street SPDR S&P 500 ETF T",
-      "price": 738.58,
-      "change_pct": -0.22,
-      "trailing_pe": 22.41,
+      "price": 738.18,
+      "change_pct": -0.05,
+      "trailing_pe": 22.39,
       "forward_pe": null,
       "trailing_eps": 32.96,
       "forward_eps": null,
-      "ma200": 733.25,
-      "above_ma200_pct": 0.73
+      "ma200": 733.66,
+      "above_ma200_pct": 0.62
     },
     "^NDX": {
       "symbol": "^NDX",
       "name": "NASDAQ-100",
-      "price": 27924.63,
-      "change_pct": -0.28,
-      "trailing_pe": 25.49,
-      "forward_pe": 37.54,
-      "trailing_eps": 26.62,
-      "forward_eps": 743.86,
-      "ma200": 28315.64,
-      "above_ma200_pct": -1.38
+      "price": 27891.05,
+      "change_pct": -0.12,
+      "trailing_pe": 25.47,
+      "forward_pe": 37.47,
+      "trailing_eps": 26.63,
+      "forward_eps": 744.36,
+      "ma200": 28333.19,
+      "above_ma200_pct": -1.56
     },
     "QQQ": {
       "symbol": "QQQ",
       "name": "Invesco QQQ Trust, Series 1",
-      "price": 678.67,
-      "change_pct": -0.32,
-      "trailing_pe": 25.49,
+      "price": 678.05,
+      "change_pct": -0.09,
+      "trailing_pe": 25.47,
       "forward_pe": null,
-      "trailing_eps": 26.62,
+      "trailing_eps": 26.63,
       "forward_eps": null,
-      "ma200": 687.05,
-      "above_ma200_pct": -1.22
+      "ma200": 687.49,
+      "above_ma200_pct": -1.37
     },
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 50481.92,
-      "change_pct": -0.11,
-      "trailing_pe": 19.54,
+      "price": 50484.73,
+      "change_pct": 0.01,
+      "trailing_pe": 19.53,
       "forward_pe": 19.56,
       "trailing_eps": 25.8,
-      "forward_eps": 2580.88,
-      "ma200": 50896.99,
-      "above_ma200_pct": -0.82
+      "forward_eps": 2581.02,
+      "ma200": 50916.62,
+      "above_ma200_pct": -0.85
     },
     "DIA": {
       "symbol": "DIA",
       "name": "State Street SPDR Dow Jones Ind",
-      "price": 504.08,
-      "change_pct": -0.09,
-      "trailing_pe": 19.54,
+      "price": 504.01,
+      "change_pct": -0.01,
+      "trailing_pe": 19.53,
       "forward_pe": null,
       "trailing_eps": 25.8,
       "forward_eps": null,
-      "ma200": 505.47,
-      "above_ma200_pct": -0.28
+      "ma200": 505.69,
+      "above_ma200_pct": -0.33
     },
     "RSP": {
       "symbol": "RSP",
       "name": "Invesco S&P 500 Equal Weight ET",
-      "price": 217.72,
-      "change_pct": -0.06,
-      "trailing_pe": 20.31,
+      "price": 217.46,
+      "change_pct": -0.12,
+      "trailing_pe": 20.29,
       "forward_pe": null,
       "trailing_eps": 10.72,
       "forward_eps": null,
-      "ma200": 209.31,
-      "above_ma200_pct": 4.02
+      "ma200": 209.44,
+      "above_ma200_pct": 3.83
     },
     "GLD": {
       "symbol": "GLD",
       "name": "SPDR Gold Shares",
-      "price": 329.02,
-      "change_pct": -1.03,
+      "price": 328.23,
+      "change_pct": -0.24,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 389.89,
-      "above_ma200_pct": -15.61
+      "ma200": 389.23,
+      "above_ma200_pct": -15.67
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.46,
-      "change_pct": 0.06,
+      "price": 106.38,
+      "change_pct": -0.02,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.91,
-      "above_ma200_pct": 5.51
+      "above_ma200_pct": 5.42
     },
     "^TNX": {
       "symbol": "^TNX",
       "name": "10-Year Bond",
       "price": 5.06,
-      "change_pct": 0.48,
+      "change_pct": 0.52,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.71,
-      "above_ma200_pct": 7.43
+      "above_ma200_pct": 7.47
     },
     "^FVX": {
       "symbol": "^FVX",
       "name": "Treasury Yield 5 Years",
-      "price": 4.9,
-      "change_pct": 0.53,
+      "price": 4.89,
+      "change_pct": 0.51,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 4.45,
-      "above_ma200_pct": 10.01
+      "above_ma200_pct": 9.99
     },
     "^IRX": {
       "symbol": "^IRX",
       "name": "13 WEEK TREASURY BILL",
       "price": 4.35,
-      "change_pct": 0.88,
+      "change_pct": 0.81,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 3.83,
-      "above_ma200_pct": 13.58
+      "above_ma200_pct": 13.5
     },
     "TIP": {
       "symbol": "TIP",
       "name": "iShares TIPS Bond ETF",
-      "price": 104.19,
-      "change_pct": 0.07,
-      "trailing_pe": null,
+      "price": 104.07,
+      "change_pct": -0.11,
+      "trailing_pe": 11.69,
       "forward_pe": null,
-      "trailing_eps": null,
+      "trailing_eps": 8.9,
       "forward_eps": null,
-      "ma200": 105.68,
-      "above_ma200_pct": -1.41
+      "ma200": 105.67,
+      "above_ma200_pct": -1.51
     },
     "IEF": {
       "symbol": "IEF",
       "name": "iShares 7-10 Year Treasury Bond",
-      "price": 90.72,
-      "change_pct": -0.01,
+      "price": 90.51,
+      "change_pct": -0.23,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 91.12,
-      "above_ma200_pct": -0.44
+      "ma200": 91.11,
+      "above_ma200_pct": -0.66
     },
     "HYG": {
       "symbol": "HYG",
       "name": "iShares iBoxx $ High Yield Corp",
-      "price": 76.29,
-      "change_pct": -0.1,
-      "trailing_pe": null,
-      "forward_pe": null,
-      "trailing_eps": null,
-      "forward_eps": null,
-      "ma200": 76.59,
-      "above_ma200_pct": -0.4
+      "price": 76.22,
+      "change_pct": -0.09,
+      "trailing_pe": 10.48,
+      "forward_pe": 1270.33,
+      "trailing_eps": 7.27,
+      "forward_eps": 0.06,
+      "ma200": 76.6,
+      "above_ma200_pct": -0.49
     },
     "LQD": {
       "symbol": "LQD",
       "name": "iShares iBoxx $ Investment Grad",
-      "price": 102.92,
-      "change_pct": -0.12,
-      "trailing_pe": null,
+      "price": 102.63,
+      "change_pct": -0.28,
+      "trailing_pe": 31.03,
       "forward_pe": null,
-      "trailing_eps": null,
+      "trailing_eps": 3.31,
       "forward_eps": null,
-      "ma200": 103.93,
-      "above_ma200_pct": -0.97
+      "ma200": 103.92,
+      "above_ma200_pct": -1.25
     }
   },
   "fred": {
@@ -217,15 +217,15 @@
     },
     "ust_2y": {
       "date": "2026-12-29",
-      "value": 4.75
+      "value": 4.74
     },
     "ust_1y": {
       "date": "2026-12-29",
-      "value": 4.75
+      "value": 4.74
     },
     "hy_spread": {
       "date": "2026-12-29",
-      "value": 3.15
+      "value": 3.1
     },
     "fed_funds": {
       "date": "2026-12-29",
@@ -233,10 +233,10 @@
     }
   },
   "derived": {
-    "curve_10_2": 0.31,
-    "implied_path_bp": -40.0,
-    "erp": -0.6,
-    "rsp_vs_spy_1d": 0.16,
+    "curve_10_2": 0.32,
+    "implied_path_bp": -39.0,
+    "erp": -0.59,
+    "rsp_vs_spy_1d": -0.07,
     "shiller_cape": 35.7,
     "buffett_indicator": 234.0,
     "new_highs_52w": 83,
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 53.4,
+    "score": 50.7,
     "rating": "neutral",
     "components": [
       {
@@ -265,7 +265,7 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 99.4,
+        "score": 99.8,
         "rating": "extreme greed"
       },
       {
@@ -280,8 +280,8 @@
       },
       {
         "label": "避險需求",
-        "score": 72.6,
-        "rating": "greed"
+        "score": 53.6,
+        "rating": "neutral"
       }
     ]
   },
@@ -289,74 +289,74 @@
     {
       "symbol": "QQQM",
       "name": "Invesco NASDAQ 100 ETF",
-      "price": 279.49,
-      "change_pct": -0.32,
-      "trailing_pe": 27.96,
+      "price": 279.23,
+      "change_pct": -0.09,
+      "trailing_pe": 25.51,
       "forward_pe": null,
-      "trailing_eps": 10.0,
+      "trailing_eps": 10.95,
       "forward_eps": null,
-      "ma200": 282.88,
-      "above_ma200_pct": -1.2
+      "ma200": 283.06,
+      "above_ma200_pct": -1.35
     },
     {
       "symbol": "SCHD",
       "name": "Schwab US Dividend Equity ETF",
-      "price": 34.93,
-      "change_pct": 0.32,
-      "trailing_pe": 18.79,
+      "price": 34.88,
+      "change_pct": -0.14,
+      "trailing_pe": 18.81,
       "forward_pe": null,
-      "trailing_eps": 1.86,
+      "trailing_eps": 1.85,
       "forward_eps": null,
-      "ma200": 32.68,
-      "above_ma200_pct": 6.9
+      "ma200": 32.7,
+      "above_ma200_pct": 6.66
     },
     {
       "symbol": "AXP",
       "name": "American Express Company",
-      "price": 306.86,
-      "change_pct": 0.07,
-      "trailing_pe": 17.29,
-      "forward_pe": 15.19,
+      "price": 307.28,
+      "change_pct": 0.14,
+      "trailing_pe": 17.3,
+      "forward_pe": 15.2,
       "trailing_eps": 17.75,
       "forward_eps": 20.21,
-      "ma200": 319.58,
-      "above_ma200_pct": -3.98
+      "ma200": 319.63,
+      "above_ma200_pct": -3.86
     },
     {
       "symbol": "JPM",
       "name": "JP Morgan Chase & Co.",
-      "price": 311.42,
-      "change_pct": -0.03,
-      "trailing_pe": 13.06,
-      "forward_pe": 12.16,
+      "price": 311.48,
+      "change_pct": 0.02,
+      "trailing_pe": 13.07,
+      "forward_pe": 12.17,
       "trailing_eps": 23.84,
       "forward_eps": 25.6,
-      "ma200": 324.45,
-      "above_ma200_pct": -4.02
+      "ma200": 324.61,
+      "above_ma200_pct": -4.04
     },
     {
       "symbol": "V",
       "name": "Visa Inc.",
-      "price": 447.08,
-      "change_pct": -0.07,
-      "trailing_pe": 35.91,
-      "forward_pe": 26.07,
-      "trailing_eps": 12.45,
-      "forward_eps": 17.15,
-      "ma200": 361.58,
-      "above_ma200_pct": 23.65
+      "price": 446.98,
+      "change_pct": -0.02,
+      "trailing_pe": 36.28,
+      "forward_pe": 26.09,
+      "trailing_eps": 12.32,
+      "forward_eps": 17.13,
+      "ma200": 362.29,
+      "above_ma200_pct": 23.38
     },
     {
       "symbol": "UNH",
       "name": "UnitedHealth Group Incorporated",
-      "price": 355.21,
-      "change_pct": 1.39,
-      "trailing_pe": 20.27,
+      "price": 355.02,
+      "change_pct": -0.05,
+      "trailing_pe": 20.28,
       "forward_pe": 15.03,
       "trailing_eps": 17.52,
       "forward_eps": 23.63,
-      "ma200": 371.99,
-      "above_ma200_pct": -4.51
+      "ma200": 372.38,
+      "above_ma200_pct": -4.66
     }
   ]
 }
