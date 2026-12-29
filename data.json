@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-29 05:03:13 UTC",
+  "updated_at_utc": "2026-12-29 06:31:03 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.4,
-      "change_pct": 0.32,
+      "price": 106.46,
+      "change_pct": 0.06,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
-      "ma200": 100.88,
-      "above_ma200_pct": 5.47
+      "ma200": 100.91,
+      "above_ma200_pct": 5.5
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 52.3,
+    "score": 52.2,
     "rating": "neutral",
     "components": [
       {
@@ -270,7 +270,7 @@
       },
       {
         "label": "垃圾債需求",
-        "score": 14.8,
+        "score": 14.2,
         "rating": "extreme fear"
       },
       {
