@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-29 03:06:54 UTC",
+  "updated_at_utc": "2026-12-29 05:03:13 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 106.41,
-      "change_pct": 0.33,
+      "price": 106.4,
+      "change_pct": 0.32,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.88,
-      "above_ma200_pct": 5.48
+      "above_ma200_pct": 5.47
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -329,7 +329,7 @@
       "change_pct": -0.03,
       "trailing_pe": 13.06,
       "forward_pe": 12.16,
-      "trailing_eps": 23.84,
+      "trailing_eps": 23.85,
       "forward_eps": 25.6,
       "ma200": 324.45,
       "above_ma200_pct": -4.02
@@ -351,9 +351,9 @@
       "name": "UnitedHealth Group Incorporated",
       "price": 355.21,
       "change_pct": 1.39,
-      "trailing_pe": 20.27,
+      "trailing_pe": 20.56,
       "forward_pe": 15.03,
-      "trailing_eps": 17.52,
+      "trailing_eps": 17.28,
       "forward_eps": 23.63,
       "ma200": 371.99,
       "above_ma200_pct": -4.51
