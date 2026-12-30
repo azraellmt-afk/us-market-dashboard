@@ -1,17 +1,17 @@
 {
-  "updated_at_utc": "2026-12-30 12:03:57 UTC",
+  "updated_at_utc": "2026-12-30 12:58:42 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 15.66,
-      "change_pct": 0.71,
+      "price": 15.58,
+      "change_pct": 0.19,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.53,
-      "above_ma200_pct": -15.47
+      "above_ma200_pct": -15.9
     },
     "^GSPC": {
       "symbol": "^GSPC",
@@ -113,7 +113,7 @@
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
       "price": 106.92,
-      "change_pct": 0.1,
+      "change_pct": 0.11,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 49.1,
+    "score": 51.5,
     "rating": "neutral",
     "components": [
       {
@@ -265,7 +265,7 @@
       },
       {
         "label": "看跌看漲期權比",
-        "score": 83.6,
+        "score": 99.8,
         "rating": "extreme greed"
       },
       {
