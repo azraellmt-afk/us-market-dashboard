@@ -1,24 +1,24 @@
 {
-  "updated_at_utc": "2026-12-31 21:29:42 UTC",
+  "updated_at_utc": "2026-12-31 22:02:22 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 17.65,
-      "change_pct": 4.93,
+      "price": 17.69,
+      "change_pct": 5.17,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 18.49,
-      "above_ma200_pct": -4.52
+      "above_ma200_pct": -4.31
     },
     "^GSPC": {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "price": 7265.61,
       "change_pct": -0.9,
-      "trailing_pe": 21.94,
+      "trailing_pe": 21.95,
       "forward_pe": 19.93,
       "trailing_eps": 32.96,
       "forward_eps": 364.56,
@@ -28,14 +28,14 @@
     "SPY": {
       "symbol": "SPY",
       "name": "State Street SPDR S&P 500 ETF T",
-      "price": 723.38,
+      "price": 723.41,
       "change_pct": -0.85,
-      "trailing_pe": 21.94,
+      "trailing_pe": 21.95,
       "forward_pe": null,
       "trailing_eps": 32.96,
       "forward_eps": null,
       "ma200": 734.29,
-      "above_ma200_pct": -1.49
+      "above_ma200_pct": -1.48
     },
     "^NDX": {
       "symbol": "^NDX",
@@ -76,14 +76,14 @@
     "DIA": {
       "symbol": "DIA",
       "name": "State Street SPDR Dow Jones Ind",
-      "price": 494.33,
-      "change_pct": -0.9,
+      "price": 494.26,
+      "change_pct": -0.91,
       "trailing_pe": 19.16,
       "forward_pe": null,
       "trailing_eps": 25.8,
       "forward_eps": null,
       "ma200": 506.01,
-      "above_ma200_pct": -2.31
+      "above_ma200_pct": -2.32
     },
     "RSP": {
       "symbol": "RSP",
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 107.48,
-      "change_pct": 0.45,
+      "price": 107.47,
+      "change_pct": 0.44,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.99,
-      "above_ma200_pct": 6.43
+      "above_ma200_pct": 6.42
     },
     "^TNX": {
       "symbol": "^TNX",
