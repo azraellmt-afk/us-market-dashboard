@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-01 04:50:38 UTC",
+  "updated_at_utc": "2027-01-01 05:44:46 UTC",
   "market": {
     "^VIX": {
       "symbol": "^VIX",
@@ -64,12 +64,12 @@
     "^DJI": {
       "symbol": "^DJI",
       "name": "Dow Jones Industrial Average",
-      "price": 49520.8,
+      "price": 49520.78,
       "change_pct": -0.88,
       "trailing_pe": 19.16,
       "forward_pe": 19.11,
       "trailing_eps": 25.8,
-      "forward_eps": 2591.36,
+      "forward_eps": 2591.35,
       "ma200": 50944.2,
       "above_ma200_pct": -2.79
     },
@@ -112,14 +112,14 @@
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "name": "ICE US Dollar Index - Index - C",
-      "price": 107.45,
-      "change_pct": 0.42,
+      "price": 107.44,
+      "change_pct": 0.41,
       "trailing_pe": null,
       "forward_pe": null,
       "trailing_eps": null,
       "forward_eps": null,
       "ma200": 100.99,
-      "above_ma200_pct": 6.4
+      "above_ma200_pct": 6.39
     },
     "^TNX": {
       "symbol": "^TNX",
@@ -245,7 +245,7 @@
     "inst_allocation_pct": 71.9
   },
   "cnn_fear_greed": {
-    "score": 40.8,
+    "score": 40.7,
     "rating": "fear",
     "components": [
       {
@@ -270,7 +270,7 @@
       },
       {
         "label": "垃圾債需求",
-        "score": 16.8,
+        "score": 16.2,
         "rating": "extreme fear"
       },
       {
